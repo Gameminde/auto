@@ -1,0 +1,261 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AutoDiagPro.Infrastructure</name>
+    </assembly>
+    <members>
+        <member name="T:AutoDiagPro.Infrastructure.Data.AutoDiagDbContext">
+            <summary>
+            Entity Framework Core database context for AutoDiag Pro.
+            Uses SQLite for local data storage.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Infrastructure.Data.AutoDiagDbContext.Customers">
+            <summary>
+            Gets or sets the customers.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Infrastructure.Data.AutoDiagDbContext.Vehicles">
+            <summary>
+            Gets or sets the vehicles.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Infrastructure.Data.AutoDiagDbContext.DiagnosticSessions">
+            <summary>
+            Gets or sets the diagnostic sessions.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Infrastructure.Data.AutoDiagDbContext.DtcRecords">
+            <summary>
+            Gets or sets the DTC records.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Infrastructure.Data.AutoDiagDbContext.LiveDataSnapshots">
+            <summary>
+            Gets or sets the live data snapshots.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Infrastructure.Data.AutoDiagDbContext.EcuInfos">
+            <summary>
+            Gets or sets the ECU information records.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.AutoDiagDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{AutoDiagPro.Infrastructure.Data.AutoDiagDbContext})">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Infrastructure.Data.AutoDiagDbContext"/> class.
+            </summary>
+            <param name="options">Database context options.</param>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.AutoDiagDbContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <summary>
+            Configures the model.
+            </summary>
+            <param name="modelBuilder">The model builder.</param>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.AutoDiagDbContext.SaveChangesAsync(System.Threading.CancellationToken)">
+            <summary>
+            Saves changes and updates timestamps.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Number of affected rows.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.AutoDiagDbContext.SaveChanges">
+            <summary>
+            Saves changes and updates timestamps.
+            </summary>
+            <returns>Number of affected rows.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Infrastructure.Data.Configurations.CustomerConfiguration">
+            <summary>
+            EF Core configuration for the Customer entity.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Configurations.CustomerConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder{AutoDiagPro.Core.Entities.Customer})">
+            <summary>
+            Configures the Customer entity.
+            </summary>
+            <param name="builder">Entity type builder.</param>
+        </member>
+        <member name="T:AutoDiagPro.Infrastructure.Data.Configurations.DiagnosticSessionConfiguration">
+            <summary>
+            EF Core configuration for the DiagnosticSession entity.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Configurations.DiagnosticSessionConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder{AutoDiagPro.Core.Entities.DiagnosticSession})">
+            <summary>
+            Configures the DiagnosticSession entity.
+            </summary>
+            <param name="builder">Entity type builder.</param>
+        </member>
+        <member name="T:AutoDiagPro.Infrastructure.Data.Configurations.DtcRecordConfiguration">
+            <summary>
+            EF Core configuration for the DtcRecord entity.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Configurations.DtcRecordConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder{AutoDiagPro.Core.Entities.DtcRecord})">
+            <summary>
+            Configures the DtcRecord entity.
+            </summary>
+            <param name="builder">Entity type builder.</param>
+        </member>
+        <member name="T:AutoDiagPro.Infrastructure.Data.Configurations.EcuInfoConfiguration">
+            <summary>
+            EF Core configuration for the EcuInfo entity.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Configurations.EcuInfoConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder{AutoDiagPro.Core.Entities.EcuInfo})">
+            <summary>
+            Configures the EcuInfo entity.
+            </summary>
+            <param name="builder">Entity type builder.</param>
+        </member>
+        <member name="T:AutoDiagPro.Infrastructure.Data.Configurations.LiveDataSnapshotConfiguration">
+            <summary>
+            EF Core configuration for the LiveDataSnapshot entity.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Configurations.LiveDataSnapshotConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder{AutoDiagPro.Core.Entities.LiveDataSnapshot})">
+            <summary>
+            Configures the LiveDataSnapshot entity.
+            </summary>
+            <param name="builder">Entity type builder.</param>
+        </member>
+        <member name="T:AutoDiagPro.Infrastructure.Data.Configurations.VehicleConfiguration">
+            <summary>
+            EF Core configuration for the Vehicle entity.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Configurations.VehicleConfiguration.Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder{AutoDiagPro.Core.Entities.Vehicle})">
+            <summary>
+            Configures the Vehicle entity.
+            </summary>
+            <param name="builder">Entity type builder.</param>
+        </member>
+        <member name="T:AutoDiagPro.Infrastructure.Data.Repositories.VehicleRepository">
+            <summary>
+            Repository implementation for Vehicle entities.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.VehicleRepository.#ctor(AutoDiagPro.Infrastructure.Data.AutoDiagDbContext)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Infrastructure.Data.Repositories.VehicleRepository"/> class.
+            </summary>
+            <param name="context">Database context.</param>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.VehicleRepository.GetByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.VehicleRepository.GetAllAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.VehicleRepository.AddAsync(AutoDiagPro.Core.Entities.Vehicle,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.VehicleRepository.UpdateAsync(AutoDiagPro.Core.Entities.Vehicle,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.VehicleRepository.DeleteAsync(AutoDiagPro.Core.Entities.Vehicle,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.VehicleRepository.DeleteByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.VehicleRepository.ExistsAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.VehicleRepository.CountAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.VehicleRepository.GetByVinAsync(System.String,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.VehicleRepository.GetByCustomerAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.VehicleRepository.SearchAsync(System.String,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="T:AutoDiagPro.Infrastructure.Data.Repositories.CustomerRepository">
+            <summary>
+            Repository implementation for Customer entities.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.CustomerRepository.#ctor(AutoDiagPro.Infrastructure.Data.AutoDiagDbContext)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Infrastructure.Data.Repositories.CustomerRepository"/> class.
+            </summary>
+            <param name="context">Database context.</param>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.CustomerRepository.GetByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.CustomerRepository.GetAllAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.CustomerRepository.AddAsync(AutoDiagPro.Core.Entities.Customer,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.CustomerRepository.UpdateAsync(AutoDiagPro.Core.Entities.Customer,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.CustomerRepository.DeleteAsync(AutoDiagPro.Core.Entities.Customer,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.CustomerRepository.DeleteByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.CustomerRepository.ExistsAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.CustomerRepository.CountAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.CustomerRepository.SearchAsync(System.String,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.CustomerRepository.GetByEmailAsync(System.String,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="T:AutoDiagPro.Infrastructure.Data.Repositories.DiagnosticSessionRepository">
+            <summary>
+            Repository implementation for DiagnosticSession entities.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.DiagnosticSessionRepository.#ctor(AutoDiagPro.Infrastructure.Data.AutoDiagDbContext)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Infrastructure.Data.Repositories.DiagnosticSessionRepository"/> class.
+            </summary>
+            <param name="context">Database context.</param>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.DiagnosticSessionRepository.GetByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.DiagnosticSessionRepository.GetAllAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.DiagnosticSessionRepository.AddAsync(AutoDiagPro.Core.Entities.DiagnosticSession,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.DiagnosticSessionRepository.UpdateAsync(AutoDiagPro.Core.Entities.DiagnosticSession,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.DiagnosticSessionRepository.DeleteAsync(AutoDiagPro.Core.Entities.DiagnosticSession,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.DiagnosticSessionRepository.DeleteByIdAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.DiagnosticSessionRepository.ExistsAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.DiagnosticSessionRepository.CountAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.DiagnosticSessionRepository.GetByVehicleAsync(System.Guid,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Infrastructure.Data.Repositories.DiagnosticSessionRepository.GetRecentAsync(System.Int32,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+    </members>
+</doc>

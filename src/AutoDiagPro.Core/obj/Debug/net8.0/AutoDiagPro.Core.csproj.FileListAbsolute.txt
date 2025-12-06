@@ -1,0 +1,13 @@
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\bin\Debug\net8.0\AutoDiagPro.Core.deps.json
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\bin\Debug\net8.0\AutoDiagPro.Core.dll
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\bin\Debug\net8.0\AutoDiagPro.Core.pdb
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\bin\Debug\net8.0\AutoDiagPro.Core.xml
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\obj\Debug\net8.0\AutoDiagPro.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\obj\Debug\net8.0\AutoDiagPro.Core.AssemblyInfoInputs.cache
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\obj\Debug\net8.0\AutoDiagPro.Core.AssemblyInfo.cs
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\obj\Debug\net8.0\AutoDiagPro.Core.csproj.CoreCompileInputs.cache
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\obj\Debug\net8.0\AutoDiagPro.Core.dll
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\obj\Debug\net8.0\refint\AutoDiagPro.Core.dll
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\obj\Debug\net8.0\AutoDiagPro.Core.xml
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\obj\Debug\net8.0\AutoDiagPro.Core.pdb
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\obj\Debug\net8.0\ref\AutoDiagPro.Core.dll

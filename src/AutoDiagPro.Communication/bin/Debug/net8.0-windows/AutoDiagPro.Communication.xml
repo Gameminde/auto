@@ -1,0 +1,1296 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AutoDiagPro.Communication</name>
+    </assembly>
+    <members>
+        <member name="T:AutoDiagPro.Communication.J2534.J2534Channel">
+            <summary>
+            Represents a communication channel on a J2534 device.
+            Implements the IChannel interface for protocol-level communication.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Channel.ChannelId">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Channel.Protocol">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Channel.IsConnected">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Channel.J2534ProtocolId">
+            <summary>
+            Gets the J2534 protocol ID.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Channel.BaudRate">
+            <summary>
+            Gets the baud rate.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Channel.#ctor(AutoDiagPro.Communication.J2534.J2534Wrapper,System.UInt32,System.UInt32,System.UInt32,System.UInt32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Communication.J2534.J2534Channel"/> class.
+            </summary>
+            <param name="wrapper">J2534 wrapper instance.</param>
+            <param name="deviceId">Device ID.</param>
+            <param name="protocolId">J2534 protocol ID.</param>
+            <param name="baudRate">Baud rate.</param>
+            <param name="flags">Connection flags.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Channel.ConnectAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Channel.DisconnectAsync">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Channel.SendAndReceiveAsync(System.Byte[],System.Int32,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Channel.SendAsync(System.Byte[],System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Channel.ReceiveAsync(System.Int32,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Channel.StartFilterAsync(System.UInt32,System.Byte[],System.Byte[],System.Byte[])">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Channel.StopFilterAsync(System.UInt32)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Channel.ClearFiltersAsync">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Channel.SetConfigurationAsync(System.UInt32,System.UInt32)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Channel.GetConfigurationAsync(System.UInt32)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Channel.SetupIsoTpFilterAsync(System.UInt32,System.UInt32,System.Nullable{System.Byte})">
+            <summary>
+            Sets up a standard ISO 15765 (CAN with ISO-TP) flow control filter.
+            </summary>
+            <param name="txId">Transmit CAN ID (e.g., 0x7E0).</param>
+            <param name="rxId">Receive CAN ID (e.g., 0x7E8).</param>
+            <param name="extendedAddress">Optional extended address byte.</param>
+            <returns>Filter ID.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Channel.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.J2534Device">
+            <summary>
+            Represents a J2534 VCI device implementing the IVciDevice interface.
+            Wraps the low-level J2534Wrapper to provide a high-level device abstraction.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Device.DeviceId">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Device.DeviceName">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Device.Manufacturer">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Device.IsOpen">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Device.IsConnected">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Device.FirmwareVersion">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Device.ApiVersion">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Device.DllVersion">
+            <summary>
+            Gets the DLL version.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Device.NativeDeviceId">
+            <summary>
+            Gets the native device ID (J2534 handle).
+            </summary>
+        </member>
+        <member name="E:AutoDiagPro.Communication.J2534.J2534Device.ConnectionStateChanged">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Device.#ctor(AutoDiagPro.Communication.VCI.VciDeviceInfo,Microsoft.Extensions.Logging.ILogger{AutoDiagPro.Communication.J2534.J2534Device})">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Communication.J2534.J2534Device"/> class.
+            </summary>
+            <param name="deviceInfo">Device information from registry.</param>
+            <param name="logger">Optional logger.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Device.OpenAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Device.CloseAsync">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Device.ReadBatteryVoltageAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Device.GetSupportedProtocols">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Device.CreateChannelAsync(AutoDiagPro.Core.Enums.ProtocolType,System.UInt32,System.UInt32,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Device.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.J2534Wrapper">
+            <summary>
+            Wrapper for J2534 DLL providing managed access to PassThru functions.
+            Dynamically loads J2534 DLLs at runtime for device-specific implementations.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Wrapper.IsLoaded">
+            <summary>
+            Gets a value indicating whether a library is loaded.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.J2534.J2534Wrapper.LoadedLibraryPath">
+            <summary>
+            Gets the path of the currently loaded library.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.#ctor(Microsoft.Extensions.Logging.ILogger{AutoDiagPro.Communication.J2534.J2534Wrapper})">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Communication.J2534.J2534Wrapper"/> class.
+            </summary>
+            <param name="logger">Optional logger.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.LoadLibrary(System.String)">
+            <summary>
+            Loads an J2534 DLL from the specified path.
+            </summary>
+            <param name="dllPath">Path to the J2534 DLL.</param>
+            <returns>True if loaded successfully.</returns>
+            <exception cref="T:System.IO.FileNotFoundException">DLL file not found.</exception>
+            <exception cref="T:AutoDiagPro.Core.Exceptions.VciException">Failed to load DLL or bind functions.</exception>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.UnloadLibrary">
+            <summary>
+            Unloads the currently loaded library.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.Open(System.String)">
+            <summary>
+            Opens a connection to the J2534 device.
+            </summary>
+            <param name="deviceName">Optional device name (null for default).</param>
+            <returns>Device ID.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.Close(System.UInt32)">
+            <summary>
+            Closes the connection to the J2534 device.
+            </summary>
+            <param name="deviceId">Device ID.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.Connect(System.UInt32,System.UInt32,System.UInt32,System.UInt32)">
+            <summary>
+            Connects a protocol channel.
+            </summary>
+            <param name="deviceId">Device ID.</param>
+            <param name="protocolId">Protocol ID.</param>
+            <param name="flags">Connection flags.</param>
+            <param name="baudRate">Baud rate.</param>
+            <returns>Channel ID.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.Disconnect(System.UInt32)">
+            <summary>
+            Disconnects a protocol channel.
+            </summary>
+            <param name="channelId">Channel ID.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.ReadMessages(System.UInt32,System.UInt32,System.UInt32)">
+            <summary>
+            Reads messages from a channel.
+            </summary>
+            <param name="channelId">Channel ID.</param>
+            <param name="timeout">Timeout in milliseconds.</param>
+            <param name="maxMessages">Maximum messages to read.</param>
+            <returns>Array of received messages.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.WriteMessages(System.UInt32,AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG[],System.UInt32)">
+            <summary>
+            Writes messages to a channel.
+            </summary>
+            <param name="channelId">Channel ID.</param>
+            <param name="messages">Messages to write.</param>
+            <param name="timeout">Timeout in milliseconds.</param>
+            <returns>Number of messages sent.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.StartMsgFilter(System.UInt32,System.UInt32,AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG,AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG,System.Nullable{AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG})">
+            <summary>
+            Starts a message filter.
+            </summary>
+            <param name="channelId">Channel ID.</param>
+            <param name="filterType">Filter type.</param>
+            <param name="mask">Mask message.</param>
+            <param name="pattern">Pattern message.</param>
+            <param name="flowControl">Flow control message (for ISO-TP).</param>
+            <returns>Filter ID.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.StopMsgFilter(System.UInt32,System.UInt32)">
+            <summary>
+            Stops a message filter.
+            </summary>
+            <param name="channelId">Channel ID.</param>
+            <param name="filterId">Filter ID.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.ReadBatteryVoltage(System.UInt32)">
+            <summary>
+            Reads the battery voltage.
+            </summary>
+            <param name="deviceId">Device ID.</param>
+            <returns>Battery voltage in volts.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.ReadVersion(System.UInt32)">
+            <summary>
+            Reads version information from the device.
+            </summary>
+            <param name="deviceId">Device ID.</param>
+            <returns>Tuple of (FirmwareVersion, DllVersion, ApiVersion).</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.GetLastError">
+            <summary>
+            Gets the last error description.
+            </summary>
+            <returns>Error description.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.Ioctl(System.UInt32,System.UInt32,System.IntPtr,System.IntPtr)">
+            <summary>
+            Performs an IOCTL operation.
+            </summary>
+            <param name="channelId">Channel ID (or device ID for some operations).</param>
+            <param name="ioctlId">IOCTL ID.</param>
+            <param name="input">Input parameter pointer.</param>
+            <param name="output">Output parameter pointer.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.ClearRxBuffer(System.UInt32)">
+            <summary>
+            Clears the receive buffer.
+            </summary>
+            <param name="channelId">Channel ID.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.ClearTxBuffer(System.UInt32)">
+            <summary>
+            Clears the transmit buffer.
+            </summary>
+            <param name="channelId">Channel ID.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.ClearMsgFilters(System.UInt32)">
+            <summary>
+            Clears all message filters.
+            </summary>
+            <param name="channelId">Channel ID.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.J2534Wrapper.Dispose">
+            <summary>
+            Disposes the wrapper and unloads the library.
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native">
+            <summary>
+            P/Invoke declarations for J2534 API (SAE J2534-1).
+            This class provides the native interface to J2534-compliant VCI devices.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.STATUS_NOERROR">
+            <summary>No error (0x00)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_NOT_SUPPORTED">
+            <summary>Not supported (0x01)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_INVALID_CHANNEL_ID">
+            <summary>Invalid channel ID (0x02)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_INVALID_PROTOCOL_ID">
+            <summary>Invalid protocol ID (0x03)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_NULL_PARAMETER">
+            <summary>Null parameter (0x04)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_INVALID_IOCTL_VALUE">
+            <summary>Invalid IOCTL value (0x05)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_INVALID_FLAGS">
+            <summary>Invalid flags (0x06)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_FAILED">
+            <summary>Failed (0x07)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_DEVICE_NOT_CONNECTED">
+            <summary>Device not connected (0x08)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_TIMEOUT">
+            <summary>Timeout (0x09)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_INVALID_MSG">
+            <summary>Invalid message (0x0A)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_INVALID_TIME_INTERVAL">
+            <summary>Invalid time interval (0x0B)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_EXCEEDED_LIMIT">
+            <summary>Exceeded limit (0x0C)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_INVALID_MSG_ID">
+            <summary>Invalid message ID (0x0D)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_DEVICE_IN_USE">
+            <summary>Device in use (0x0E)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_INVALID_IOCTL_ID">
+            <summary>Invalid IOCTL ID (0x0F)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_BUFFER_EMPTY">
+            <summary>Buffer empty (0x10)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_BUFFER_FULL">
+            <summary>Buffer full (0x11)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_BUFFER_OVERFLOW">
+            <summary>Buffer overflow (0x12)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_PIN_INVALID">
+            <summary>Pin invalid (0x13)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_CHANNEL_IN_USE">
+            <summary>Channel in use (0x14)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_MSG_PROTOCOL_ID">
+            <summary>Message protocol ID mismatch (0x15)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_INVALID_FILTER_ID">
+            <summary>Invalid filter ID (0x16)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_NO_FLOW_CONTROL">
+            <summary>No flow control (0x17)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_NOT_UNIQUE">
+            <summary>Not unique (0x18)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_INVALID_BAUDRATE">
+            <summary>Invalid baud rate (0x19)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ERR_INVALID_DEVICE_ID">
+            <summary>Invalid device ID (0x1A)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.J1850VPW">
+            <summary>J1850 VPW protocol</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.J1850PWM">
+            <summary>J1850 PWM protocol</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ISO9141">
+            <summary>ISO 9141 protocol</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ISO14230">
+            <summary>ISO 14230 (KWP2000) protocol</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.CAN">
+            <summary>Raw CAN protocol</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ISO15765">
+            <summary>ISO 15765 (CAN with ISO-TP) protocol</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.SCI_A_ENGINE">
+            <summary>SCI A Engine</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.SCI_A_TRANS">
+            <summary>SCI A Trans</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.SCI_B_ENGINE">
+            <summary>SCI B Engine</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.SCI_B_TRANS">
+            <summary>SCI B Trans</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ISO15765_FRAME_PAD">
+            <summary>ISO 15765 frame padding</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.CAN_29BIT_ID">
+            <summary>CAN 29-bit extended ID</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ISO15765_ADDR_TYPE">
+            <summary>ISO 15765 extended addressing</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ISO15765_EXT_ADDR">
+            <summary>ISO 15765 extended addressing (receive)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.TX_MSG_TYPE">
+            <summary>TX indication flag</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.START_OF_MESSAGE">
+            <summary>Start of frame indication</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ISO15765_FIRST_FRAME">
+            <summary>ISO 15765 first frame indication</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.RX_BREAK">
+            <summary>RX break indication</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.TX_DONE">
+            <summary>TX done indication</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ISO15765_PADDING_ERROR">
+            <summary>ISO 15765 padding error</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.PASS_FILTER">
+            <summary>Pass filter</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.BLOCK_FILTER">
+            <summary>Block filter</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.FLOW_CONTROL_FILTER">
+            <summary>Flow control filter (for ISO-TP)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.GET_CONFIG">
+            <summary>Get configuration</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.SET_CONFIG">
+            <summary>Set configuration</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.READ_VBATT">
+            <summary>Read battery voltage</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.FIVE_BAUD_INIT">
+            <summary>Five baud init</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.FAST_INIT">
+            <summary>Fast init (ISO 14230)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.CLEAR_TX_BUFFER">
+            <summary>Clear TX buffer</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.CLEAR_RX_BUFFER">
+            <summary>Clear RX buffer</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.CLEAR_PERIODIC_MSGS">
+            <summary>Clear periodic messages</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.CLEAR_MSG_FILTERS">
+            <summary>Clear message filters</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.CLEAR_FUNCT_MSG_LOOKUP_TABLE">
+            <summary>Clear functional message lookup table</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ADD_TO_FUNCT_MSG_LOOKUP_TABLE">
+            <summary>Add to functional message lookup table</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.DELETE_FROM_FUNCT_MSG_LOOKUP_TABLE">
+            <summary>Delete from functional message lookup table</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.READ_PROG_VOLTAGE">
+            <summary>Read programming voltage</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.DATA_RATE">
+            <summary>Data rate</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.LOOPBACK">
+            <summary>Loopback</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.NODE_ADDRESS">
+            <summary>Node address</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.NETWORK_LINE">
+            <summary>Network line</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.P1_MIN">
+            <summary>P1 minimum</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.P1_MAX">
+            <summary>P1 maximum</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.P2_MIN">
+            <summary>P2 minimum</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.P2_MAX">
+            <summary>P2 maximum (ECU response timeout)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.P3_MIN">
+            <summary>P3 minimum</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.P3_MAX">
+            <summary>P3 maximum</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.P4_MIN">
+            <summary>P4 minimum</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.P4_MAX">
+            <summary>P4 maximum</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.W1">
+            <summary>W1</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.W2">
+            <summary>W2</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.W3">
+            <summary>W3</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.W4">
+            <summary>W4</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.W5">
+            <summary>W5</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.TIDLE">
+            <summary>TIDLE</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.TINIL">
+            <summary>TINIL</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.TWUP">
+            <summary>TWUP</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.PARITY">
+            <summary>Parity</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.BIT_SAMPLE_POINT">
+            <summary>Bit sample point</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.SYNC_JUMP_WIDTH">
+            <summary>Sync jump width</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.W0">
+            <summary>W0</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.T1_MAX">
+            <summary>T1 maximum</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.T2_MAX">
+            <summary>T2 maximum</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.T4_MAX">
+            <summary>T4 maximum</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.T5_MAX">
+            <summary>T5 maximum</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ISO15765_BS">
+            <summary>ISO 15765 block size</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ISO15765_STMIN">
+            <summary>ISO 15765 separation time minimum</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.DATA_BITS">
+            <summary>Data bits</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.FIVE_BAUD_MOD">
+            <summary>Five baud mod</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.BS_TX">
+            <summary>Block size TX</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.STMIN_TX">
+            <summary>Separation time minimum TX</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.T3_MAX">
+            <summary>T3 maximum</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Native.ISO15765_WFT_MAX">
+            <summary>ISO 15765 wait frame maximum</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native.PassThruOpenDelegate">
+            <summary>PassThruOpen delegate</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native.PassThruCloseDelegate">
+            <summary>PassThruClose delegate</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native.PassThruConnectDelegate">
+            <summary>PassThruConnect delegate</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native.PassThruDisconnectDelegate">
+            <summary>PassThruDisconnect delegate</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native.PassThruReadMsgsDelegate">
+            <summary>PassThruReadMsgs delegate</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native.PassThruWriteMsgsDelegate">
+            <summary>PassThruWriteMsgs delegate</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native.PassThruStartPeriodicMsgDelegate">
+            <summary>PassThruStartPeriodicMsg delegate</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native.PassThruStopPeriodicMsgDelegate">
+            <summary>PassThruStopPeriodicMsg delegate</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native.PassThruStartMsgFilterDelegate">
+            <summary>PassThruStartMsgFilter delegate</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native.PassThruStopMsgFilterDelegate">
+            <summary>PassThruStopMsgFilter delegate</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native.PassThruSetProgrammingVoltageDelegate">
+            <summary>PassThruSetProgrammingVoltage delegate</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native.PassThruReadVersionDelegate">
+            <summary>PassThruReadVersion delegate</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native.PassThruGetLastErrorDelegate">
+            <summary>PassThruGetLastError delegate</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Native.PassThruIoctlDelegate">
+            <summary>PassThruIoctl delegate</summary>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.J2534Native.GetErrorDescription(System.Int32)">
+            <summary>
+            Gets the error description for a J2534 error code.
+            </summary>
+            <param name="errorCode">The error code.</param>
+            <returns>Error description string.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.J2534Native.GetProtocolName(System.UInt32)">
+            <summary>
+            Gets the protocol name for a protocol ID.
+            </summary>
+            <param name="protocolId">The protocol ID.</param>
+            <returns>Protocol name string.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG">
+            <summary>
+            J2534 PASSTHRU_MSG structure.
+            Contains a single message for transmission or reception.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG.ProtocolID">
+            <summary>Protocol ID</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG.RxStatus">
+            <summary>Receive status flags</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG.TxFlags">
+            <summary>Transmit flags</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG.Timestamp">
+            <summary>Timestamp in microseconds</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG.DataSize">
+            <summary>Number of valid bytes in Data</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG.ExtraDataIndex">
+            <summary>Index of extra data (for ISO 15765)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG.Data">
+            <summary>Message data buffer (4128 bytes max)</summary>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG.Create">
+            <summary>
+            Creates a new PASSTHRU_MSG with initialized data buffer.
+            </summary>
+            <returns>Initialized message structure.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG.CreateTx(System.UInt32,System.Byte[],System.UInt32)">
+            <summary>
+            Creates a PASSTHRU_MSG for transmission.
+            </summary>
+            <param name="protocolId">Protocol ID.</param>
+            <param name="data">Message data.</param>
+            <param name="txFlags">TX flags.</param>
+            <returns>Configured message structure.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG.Create(System.UInt32,System.Byte[])">
+            <summary>
+            Creates a PASSTHRU_MSG for transmission (alias for CreateTx).
+            </summary>
+            <param name="protocolId">Protocol ID.</param>
+            <param name="data">Message data.</param>
+            <returns>Configured message structure.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG.GetData">
+            <summary>
+            Gets the actual message data.
+            </summary>
+            <returns>Byte array containing only valid data.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.SCONFIG">
+            <summary>
+            J2534 SCONFIG structure.
+            Single configuration parameter.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.SCONFIG.Parameter">
+            <summary>Parameter ID</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.SCONFIG.Value">
+            <summary>Parameter value</summary>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.SCONFIG.#ctor(System.UInt32,System.UInt32)">
+            <summary>
+            Creates a new SCONFIG.
+            </summary>
+            <param name="parameter">Parameter ID.</param>
+            <param name="value">Parameter value.</param>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.SCONFIG_LIST">
+            <summary>
+            J2534 SCONFIG_LIST structure.
+            List of configuration parameters.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.SCONFIG_LIST.NumOfParams">
+            <summary>Number of parameters</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.SCONFIG_LIST.ConfigPtr">
+            <summary>Pointer to SCONFIG array</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.SBYTE_ARRAY">
+            <summary>
+            J2534 SBYTE_ARRAY structure.
+            Byte array structure for IOCTL operations.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.SBYTE_ARRAY.NumOfBytes">
+            <summary>Number of bytes</summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.SBYTE_ARRAY.BytePtr">
+            <summary>Pointer to byte array</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.J2534.Native.J2534Marshal">
+            <summary>
+            Helper class for marshaling J2534 structures.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Communication.J2534.Native.J2534Marshal.PassThruMsgSize">
+            <summary>
+            Size of PASSTHRU_MSG structure.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.J2534Marshal.AllocateMessage(AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG)">
+            <summary>
+            Allocates and marshals a PASSTHRU_MSG to unmanaged memory.
+            </summary>
+            <param name="msg">The message to marshal.</param>
+            <returns>Pointer to unmanaged memory.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.J2534Marshal.AllocateMessageArray(System.Int32)">
+            <summary>
+            Allocates an array of PASSTHRU_MSG structures.
+            </summary>
+            <param name="count">Number of messages.</param>
+            <returns>Pointer to unmanaged memory.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.J2534Marshal.ReadMessage(System.IntPtr,System.Int32)">
+            <summary>
+            Marshals a PASSTHRU_MSG from unmanaged memory.
+            </summary>
+            <param name="ptr">Pointer to unmanaged memory.</param>
+            <param name="index">Index in array (0-based).</param>
+            <returns>The marshaled message.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.J2534Marshal.WriteMessage(System.IntPtr,AutoDiagPro.Communication.J2534.Native.PASSTHRU_MSG,System.Int32)">
+            <summary>
+            Writes a PASSTHRU_MSG to unmanaged memory.
+            </summary>
+            <param name="ptr">Pointer to unmanaged memory.</param>
+            <param name="msg">The message to write.</param>
+            <param name="index">Index in array (0-based).</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.J2534Marshal.Free(System.IntPtr)">
+            <summary>
+            Frees unmanaged memory.
+            </summary>
+            <param name="ptr">Pointer to free.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.J2534Marshal.AllocateStringBuffer(System.Int32)">
+            <summary>
+            Allocates a string buffer for version info.
+            </summary>
+            <param name="size">Buffer size.</param>
+            <returns>Pointer to unmanaged memory.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.J2534Marshal.ReadString(System.IntPtr)">
+            <summary>
+            Reads an ANSI string from unmanaged memory.
+            </summary>
+            <param name="ptr">Pointer to string.</param>
+            <returns>Managed string.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.J2534Marshal.AllocateSConfigList(System.ValueTuple{System.UInt32,System.UInt32}[])">
+            <summary>
+            Allocates an SCONFIG_LIST structure for IOCTL operations.
+            </summary>
+            <param name="configs">Array of (Parameter, Value) tuples.</param>
+            <returns>Pointer to SCONFIG_LIST.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.J2534Marshal.ReadSConfigValue(System.IntPtr,System.Int32)">
+            <summary>
+            Reads an SCONFIG value from an SCONFIG_LIST.
+            </summary>
+            <param name="listPtr">Pointer to SCONFIG_LIST.</param>
+            <param name="index">Config index.</param>
+            <returns>The value.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.J2534.Native.J2534Marshal.FreeSConfigList(System.IntPtr)">
+            <summary>
+            Frees an SCONFIG_LIST allocated by AllocateSConfigList.
+            </summary>
+            <param name="ptr">Pointer to free.</param>
+        </member>
+        <member name="T:AutoDiagPro.Communication.Protocols.Obd2Client">
+            <summary>
+            OBD-II client implementation per SAE J1979 / ISO 15031-5.
+            Provides standard OBD-II Mode 01-09 services.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.Obd2Client.ProtocolType">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.Obd2Client.SourceAddress">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.Obd2Client.TargetAddress">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.Obd2Client.ResponseTimeoutMs">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.Obd2Client.IsSessionActive">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.Obd2Client.CurrentSession">
+            <inheritdoc/>
+        </member>
+        <member name="E:AutoDiagPro.Communication.Protocols.Obd2Client.ResponseReceived">
+            <inheritdoc/>
+        </member>
+        <member name="E:AutoDiagPro.Communication.Protocols.Obd2Client.NegativeResponseReceived">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.#ctor(Microsoft.Extensions.Logging.ILogger{AutoDiagPro.Communication.Protocols.Obd2Client})">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Communication.Protocols.Obd2Client"/> class.
+            </summary>
+            <param name="logger">Optional logger.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.InitializeAsync(AutoDiagPro.Core.Interfaces.ITransportLayer,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.SendRequestAsync(System.Byte[],System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.SendRequestWithRetryAsync(System.Byte[],System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.StartSessionAsync(System.Byte,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.EndSessionAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.SendTesterPresentAsync(System.Boolean,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.StartHeartbeat(System.Int32)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.StopHeartbeat">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.ReadCurrentDataAsync(System.Byte,System.Threading.CancellationToken)">
+            <summary>
+            Mode 01: Request current powertrain data.
+            </summary>
+            <param name="pid">Parameter ID.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>PID data bytes.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.ReadStoredDtcsAsync(System.Threading.CancellationToken)">
+            <summary>
+            Mode 03: Request stored DTCs.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>List of DTC strings.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.ClearDtcsAsync(System.Threading.CancellationToken)">
+            <summary>
+            Mode 04: Clear DTCs and stored values.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.ReadPendingDtcsAsync(System.Threading.CancellationToken)">
+            <summary>
+            Mode 07: Request pending DTCs (MIL on during current drive cycle).
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>List of pending DTC strings.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.ReadVehicleInfoAsync(System.Byte,System.Threading.CancellationToken)">
+            <summary>
+            Mode 09: Request vehicle information (VIN, calibration IDs, etc.).
+            </summary>
+            <param name="infoType">Information type (0x02 = VIN).</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Information data bytes.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.ReadVinAsync(System.Threading.CancellationToken)">
+            <summary>
+            Reads the VIN via OBD-II Mode 09 PID 02.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The VIN string.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.GetSupportedPidsAsync(System.Threading.CancellationToken)">
+            <summary>
+            Reads supported PIDs for Mode 01.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>List of supported PIDs.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.ReadCommonDataAsync(System.Threading.CancellationToken)">
+            <summary>
+            Reads common OBD-II values.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.Obd2Client.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="T:AutoDiagPro.Communication.Protocols.Obd2Data">
+            <summary>
+            Common OBD-II data values.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.Obd2Data.EngineRpm">
+            <summary>Engine RPM.</summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.Obd2Data.VehicleSpeed">
+            <summary>Vehicle speed in km/h.</summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.Obd2Data.CoolantTemp">
+            <summary>Coolant temperature in Celsius.</summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.Obd2Data.EngineLoad">
+            <summary>Engine load percentage.</summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.Obd2Data.ThrottlePosition">
+            <summary>Throttle position percentage.</summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.Obd2Data.FuelSystemStatus">
+            <summary>Fuel system status.</summary>
+        </member>
+        <member name="T:AutoDiagPro.Communication.Protocols.UdsClient">
+            <summary>
+            UDS (Unified Diagnostic Services) client implementation per ISO 14229-1.
+            Provides high-level diagnostic service methods.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.UdsClient.ProtocolType">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.UdsClient.SourceAddress">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.UdsClient.TargetAddress">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.UdsClient.ResponseTimeoutMs">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.UdsClient.IsSessionActive">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Protocols.UdsClient.CurrentSession">
+            <inheritdoc/>
+        </member>
+        <member name="E:AutoDiagPro.Communication.Protocols.UdsClient.ResponseReceived">
+            <inheritdoc/>
+        </member>
+        <member name="E:AutoDiagPro.Communication.Protocols.UdsClient.NegativeResponseReceived">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.#ctor(Microsoft.Extensions.Logging.ILogger{AutoDiagPro.Communication.Protocols.UdsClient})">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Communication.Protocols.UdsClient"/> class.
+            </summary>
+            <param name="logger">Optional logger.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.InitializeAsync(AutoDiagPro.Core.Interfaces.ITransportLayer,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.SendRequestAsync(System.Byte[],System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.SendRequestWithRetryAsync(System.Byte[],System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.StartSessionAsync(System.Byte,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.EndSessionAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.SendTesterPresentAsync(System.Boolean,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.StartHeartbeat(System.Int32)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.StopHeartbeat">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.ReadDataByIdentifierAsync(System.UInt16,System.Threading.CancellationToken)">
+            <summary>
+            Reads data by identifier (Service 0x22).
+            </summary>
+            <param name="dataIdentifier">The DID to read.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The data bytes (without service ID and DID).</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.ReadVinAsync(System.Threading.CancellationToken)">
+            <summary>
+            Reads the VIN (0xF190).
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The VIN string.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.ReadDtcByStatusMaskAsync(System.Byte,System.Threading.CancellationToken)">
+            <summary>
+            Reads DTCs by status mask (Service 0x19, SubFunction 0x02).
+            </summary>
+            <param name="statusMask">DTC status mask.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>List of DTC bytes (3 bytes per DTC: 2 for code, 1 for status).</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.ClearDtcAsync(System.UInt32,System.Threading.CancellationToken)">
+            <summary>
+            Clears DTCs (Service 0x14).
+            </summary>
+            <param name="groupOfDtc">Group to clear (0xFFFFFF for all).</param>
+            <param name="cancellationToken">Cancellation token.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.EcuResetAsync(System.Byte,System.Threading.CancellationToken)">
+            <summary>
+            Performs ECU Reset (Service 0x11).
+            </summary>
+            <param name="resetType">Reset type (0x01 = hard, 0x02 = key off/on, 0x03 = soft).</param>
+            <param name="cancellationToken">Cancellation token.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Protocols.UdsClient.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="T:AutoDiagPro.Communication.Security.SecurityAccessManager">
+            <summary>
+            Manages security access (seed/key) operations for UDS Service 0x27.
+            Coordinates with ISecurityProvider implementations for OEM-specific algorithms.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Security.SecurityAccessManager.MaxRetries">
+            <summary>
+            Gets or sets the maximum retry attempts for security access.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Security.SecurityAccessManager.RetryDelayMs">
+            <summary>
+            Gets or sets the delay after a failed attempt in milliseconds.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Security.SecurityAccessManager.#ctor(AutoDiagPro.Core.Interfaces.ISecurityProviderFactory,Microsoft.Extensions.Logging.ILogger{AutoDiagPro.Communication.Security.SecurityAccessManager})">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Communication.Security.SecurityAccessManager"/> class.
+            </summary>
+            <param name="providerFactory">Security provider factory.</param>
+            <param name="logger">Optional logger.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Security.SecurityAccessManager.UnlockAsync(AutoDiagPro.Core.Interfaces.IDiagnosticProtocol,System.Byte,System.String,System.Byte[],System.Threading.CancellationToken)">
+            <summary>
+            Performs security access unlock.
+            </summary>
+            <param name="protocol">The diagnostic protocol to use.</param>
+            <param name="securityLevel">Security access level (must be odd: 0x01, 0x03, 0x05, etc.).</param>
+            <param name="oemIdentifier">OEM identifier for provider selection.</param>
+            <param name="additionalParams">Optional additional parameters for key calculation.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>True if security access was granted.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Communication.Security.GenericSecurityProvider">
+            <summary>
+            Generic security provider with placeholder algorithm.
+            For development/testing only - real OEM algorithms must be obtained legally.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Security.GenericSecurityProvider.OemIdentifier">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Security.GenericSecurityProvider.SupportedLevels">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Security.GenericSecurityProvider.CalculateKey(System.Byte[],System.Byte,System.Byte[])">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Security.GenericSecurityProvider.ValidateSeed(System.Byte[])">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Security.GenericSecurityProvider.SupportsLevel(System.Byte)">
+            <inheritdoc/>
+        </member>
+        <member name="T:AutoDiagPro.Communication.Security.SecurityProviderFactory">
+            <summary>
+            Default security provider factory.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Security.SecurityProviderFactory.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Communication.Security.SecurityProviderFactory"/> class.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Security.SecurityProviderFactory.GetProvider(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Security.SecurityProviderFactory.RegisterProvider(AutoDiagPro.Core.Interfaces.ISecurityProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Security.SecurityProviderFactory.GetRegisteredOems">
+            <inheritdoc/>
+        </member>
+        <member name="T:AutoDiagPro.Communication.Transport.IsoTpTransport">
+            <summary>
+            ISO 15765-2 (ISO-TP) transport layer implementation.
+            Handles message segmentation and reassembly for CAN-based diagnostics.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Transport.IsoTpTransport.MaxPayloadSize">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Transport.IsoTpTransport.IsConnected">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Transport.IsoTpTransport.SourceAddress">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Communication.Transport.IsoTpTransport.TargetAddress">
+            <inheritdoc/>
+        </member>
+        <member name="E:AutoDiagPro.Communication.Transport.IsoTpTransport.DataReceived">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Transport.IsoTpTransport.#ctor(AutoDiagPro.Communication.J2534.J2534Channel)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Communication.Transport.IsoTpTransport"/> class.
+            </summary>
+            <param name="channel">The J2534 channel to use.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Transport.IsoTpTransport.InitializeAsync(AutoDiagPro.Core.Interfaces.IChannel,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Transport.IsoTpTransport.SendAndReceiveAsync(System.Byte[],System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Transport.IsoTpTransport.SendAsync(System.Byte[],System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Transport.IsoTpTransport.ReceiveAsync(System.Int32,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Transport.IsoTpTransport.SetBlockSize(System.Byte)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Transport.IsoTpTransport.SetSeparationTime(System.Byte)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Transport.IsoTpTransport.ClearReceiveBufferAsync">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Transport.IsoTpTransport.SetAddressingAsync(System.UInt32,System.UInt32)">
+            <summary>
+            Sets up the ISO-TP addressing.
+            </summary>
+            <param name="txId">Transmit CAN ID.</param>
+            <param name="rxId">Receive CAN ID.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.Transport.IsoTpTransport.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="T:AutoDiagPro.Communication.VCI.VciManager">
+            <summary>
+            Manages VCI device discovery and enumeration.
+            Scans Windows Registry for installed J2534 devices.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Communication.VCI.VciManager.#ctor(Microsoft.Extensions.Logging.ILogger{AutoDiagPro.Communication.VCI.VciManager})">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Communication.VCI.VciManager"/> class.
+            </summary>
+            <param name="logger">Optional logger.</param>
+        </member>
+        <member name="M:AutoDiagPro.Communication.VCI.VciManager.ScanForDevices">
+            <summary>
+            Scans for installed J2534 devices.
+            </summary>
+            <returns>List of discovered devices.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.VCI.VciManager.GetDeviceByName(System.String)">
+            <summary>
+            Gets a device by name.
+            </summary>
+            <param name="name">Device name.</param>
+            <returns>Device info if found.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Communication.VCI.VciManager.GetFirstDevice">
+            <summary>
+            Gets the first available device.
+            </summary>
+            <returns>First device if any found.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Communication.VCI.VciDeviceInfo">
+            <summary>
+            Information about a VCI device from the registry.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.VCI.VciDeviceInfo.Name">
+            <summary>
+            Gets or sets the device name.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.VCI.VciDeviceInfo.Vendor">
+            <summary>
+            Gets or sets the vendor/manufacturer.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.VCI.VciDeviceInfo.FunctionLibrary">
+            <summary>
+            Gets or sets the path to the J2534 DLL.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.VCI.VciDeviceInfo.ConfigApplication">
+            <summary>
+            Gets or sets the path to the configuration application.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.VCI.VciDeviceInfo.RegistryKeyName">
+            <summary>
+            Gets or sets the registry key name.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.VCI.VciDeviceInfo.SupportedProtocols">
+            <summary>
+            Gets or sets the list of supported protocols.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.VCI.VciDeviceInfo.SupportsCan">
+            <summary>
+            Gets a value indicating whether CAN is supported.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Communication.VCI.VciDeviceInfo.SupportsKLine">
+            <summary>
+            Gets a value indicating whether K-Line is supported.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Communication.VCI.VciDeviceInfo.ToString">
+            <summary>
+            Returns a string representation of the device.
+            </summary>
+        </member>
+    </members>
+</doc>

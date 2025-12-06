@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <LangVersion>12.0</LangVersion>
+    <Authors>AutoDiag Pro Team</Authors>
+    <Company>AutoDiag Pro</Company>
+    <Product>AutoDiag Pro</Product>
+    <Copyright>Copyright © 2024 AutoDiag Pro</Copyright>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+</Project>

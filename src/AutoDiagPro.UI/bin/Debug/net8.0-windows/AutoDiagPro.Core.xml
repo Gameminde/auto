@@ -1,0 +1,2445 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AutoDiagPro.Core</name>
+    </assembly>
+    <members>
+        <member name="T:AutoDiagPro.Core.Constants.CanIdentifiers">
+            <summary>
+            Common CAN identifiers for OBD-II and diagnostic protocols.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.OBD2_FUNCTIONAL_REQUEST">
+            <summary>OBD-II Functional Request (broadcast to all ECUs)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.OBD2_RESPONSE_START">
+            <summary>OBD-II ECU Response Range Start</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.OBD2_RESPONSE_END">
+            <summary>OBD-II ECU Response Range End</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.OBD2_PHYSICAL_REQUEST_BASE">
+            <summary>OBD-II Physical Request Base (ECU1 = 0x7E0)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.ECM_REQUEST">
+            <summary>Engine Control Module (ECM) Request</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.ECM_RESPONSE">
+            <summary>Engine Control Module (ECM) Response</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.TCM_REQUEST">
+            <summary>Transmission Control Module (TCM) Request</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.TCM_RESPONSE">
+            <summary>Transmission Control Module (TCM) Response</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.ABS_REQUEST">
+            <summary>ABS/ESP Module Request</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.ABS_RESPONSE">
+            <summary>ABS/ESP Module Response</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.SRS_REQUEST">
+            <summary>Airbag/SRS Module Request</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.SRS_RESPONSE">
+            <summary>Airbag/SRS Module Response</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.EXTENDED_FUNCTIONAL_REQUEST">
+            <summary>Extended Addressing Functional Request</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.EXTENDED_PHYSICAL_BASE">
+            <summary>Extended Addressing Physical Request Base</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.TESTER_ADDRESS">
+            <summary>Default Tester Address</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.ADDRESSING_PHYSICAL">
+            <summary>Physical Addressing Mode</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CanIdentifiers.ADDRESSING_FUNCTIONAL">
+            <summary>Functional Addressing Mode</summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Constants.CanIdentifiers.GetResponseId(System.UInt32)">
+            <summary>
+            Gets the response CAN ID for a given request CAN ID.
+            </summary>
+            <param name="requestId">The request CAN ID.</param>
+            <returns>The expected response CAN ID.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Constants.CanIdentifiers.IsObd2Response(System.UInt32)">
+            <summary>
+            Checks if the CAN ID is a valid OBD-II response.
+            </summary>
+            <param name="canId">The CAN ID to check.</param>
+            <returns>True if it's a valid OBD-II response ID.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Constants.CanIdentifiers.BuildExtendedPhysicalId(System.Byte,System.Byte)">
+            <summary>
+            Builds a 29-bit extended CAN ID for physical addressing.
+            </summary>
+            <param name="sourceAddress">Source (tester) address.</param>
+            <param name="targetAddress">Target (ECU) address.</param>
+            <returns>29-bit CAN ID.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Constants.CanIdentifiers.GetEcuIndex(System.UInt32)">
+            <summary>
+            Extracts the ECU address from a standard OBD-II response CAN ID.
+            </summary>
+            <param name="responseId">The response CAN ID.</param>
+            <returns>The ECU index (0-7).</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Constants.NrcCodes">
+            <summary>
+            UDS Negative Response Codes (NRC) per ISO 14229-1.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.GeneralReject">
+            <summary>General Reject (0x10)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.ServiceNotSupported">
+            <summary>Service Not Supported (0x11)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.SubFunctionNotSupported">
+            <summary>Sub-Function Not Supported (0x12)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.IncorrectMessageLengthOrInvalidFormat">
+            <summary>Incorrect Message Length Or Invalid Format (0x13)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.ResponseTooLong">
+            <summary>Response Too Long (0x14)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.BusyRepeatRequest">
+            <summary>Busy Repeat Request (0x21)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.ConditionsNotCorrect">
+            <summary>Conditions Not Correct (0x22)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.RequestSequenceError">
+            <summary>Request Sequence Error (0x24)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.NoResponseFromSubnetComponent">
+            <summary>No Response From Subnet Component (0x25)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.FailurePreventsExecutionOfRequestedAction">
+            <summary>Failure Prevents Execution Of Requested Action (0x26)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.RequestOutOfRange">
+            <summary>Request Out Of Range (0x31)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.SecurityAccessDenied">
+            <summary>Security Access Denied (0x33)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.InvalidKey">
+            <summary>Invalid Key (0x35)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.ExceededNumberOfAttempts">
+            <summary>Exceeded Number Of Attempts (0x36)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.RequiredTimeDelayNotExpired">
+            <summary>Required Time Delay Not Expired (0x37)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.UploadDownloadNotAccepted">
+            <summary>Upload Download Not Accepted (0x70)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.TransferDataSuspended">
+            <summary>Transfer Data Suspended (0x71)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.GeneralProgrammingFailure">
+            <summary>General Programming Failure (0x72)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.WrongBlockSequenceCounter">
+            <summary>Wrong Block Sequence Counter (0x73)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.RequestCorrectlyReceivedResponsePending">
+            <summary>Request Correctly Received - Response Pending (0x78)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.ResponsePending">
+            <summary>Alias for RequestCorrectlyReceivedResponsePending (0x78)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.SubFunctionNotSupportedInActiveSession">
+            <summary>Sub-Function Not Supported In Active Session (0x7E)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.ServiceNotSupportedInActiveSession">
+            <summary>Service Not Supported In Active Session (0x7F)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.RpmTooHigh">
+            <summary>RPM Too High (0x81)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.RpmTooLow">
+            <summary>RPM Too Low (0x82)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.EngineIsRunning">
+            <summary>Engine Is Running (0x83)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.EngineIsNotRunning">
+            <summary>Engine Is Not Running (0x84)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.EngineRunTimeTooLow">
+            <summary>Engine Run Time Too Low (0x85)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.TemperatureTooHigh">
+            <summary>Temperature Too High (0x86)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.TemperatureTooLow">
+            <summary>Temperature Too Low (0x87)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.VehicleSpeedTooHigh">
+            <summary>Vehicle Speed Too High (0x88)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.VehicleSpeedTooLow">
+            <summary>Vehicle Speed Too Low (0x89)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.ThrottlePedalTooHigh">
+            <summary>Throttle/Pedal Too High (0x8A)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.ThrottlePedalTooLow">
+            <summary>Throttle/Pedal Too Low (0x8B)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.TransmissionRangeNotInNeutral">
+            <summary>Transmission Range Not In Neutral (0x8C)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.TransmissionRangeNotInGear">
+            <summary>Transmission Range Not In Gear (0x8D)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.BrakeSwitchNotClosed">
+            <summary>Brake Switch Not Closed (0x8F)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.ShifterLeverNotInPark">
+            <summary>Shifter Lever Not In Park (0x90)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.TorqueConverterClutchLocked">
+            <summary>Torque Converter Clutch Locked (0x91)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.VoltageTooHigh">
+            <summary>Voltage Too High (0x92)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.NrcCodes.VoltageTooLow">
+            <summary>Voltage Too Low (0x93)</summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Constants.NrcCodes.GetDescription(System.Byte)">
+            <summary>
+            Gets a human-readable description for an NRC.
+            </summary>
+            <param name="nrc">The NRC code.</param>
+            <returns>Description string.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Constants.NrcCodes.ShouldRetry(System.Byte)">
+            <summary>
+            Checks if the NRC indicates we should retry the request.
+            </summary>
+            <param name="nrc">The NRC code.</param>
+            <returns>True if should retry.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Constants.UdsServiceIds">
+            <summary>
+            UDS Service Identifiers per ISO 14229-1.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.DiagnosticSessionControl">
+            <summary>DiagnosticSessionControl (0x10)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.EcuReset">
+            <summary>ECUReset (0x11)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.SecurityAccess">
+            <summary>SecurityAccess (0x27)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.CommunicationControl">
+            <summary>CommunicationControl (0x28)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.TesterPresent">
+            <summary>TesterPresent (0x3E)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.AccessTimingParameter">
+            <summary>AccessTimingParameter (0x83)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.SecuredDataTransmission">
+            <summary>SecuredDataTransmission (0x84)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.ControlDTCSetting">
+            <summary>ControlDTCSetting (0x85)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.ResponseOnEvent">
+            <summary>ResponseOnEvent (0x86)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.LinkControl">
+            <summary>LinkControl (0x87)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.ReadDataByIdentifier">
+            <summary>ReadDataByIdentifier (0x22)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.ReadMemoryByAddress">
+            <summary>ReadMemoryByAddress (0x23)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.ReadScalingDataByIdentifier">
+            <summary>ReadScalingDataByIdentifier (0x24)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.ReadDataByPeriodicIdentifier">
+            <summary>ReadDataByPeriodicIdentifier (0x2A)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.DynamicallyDefineDataIdentifier">
+            <summary>DynamicallyDefineDataIdentifier (0x2C)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.WriteDataByIdentifier">
+            <summary>WriteDataByIdentifier (0x2E)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.WriteMemoryByAddress">
+            <summary>WriteMemoryByAddress (0x3D)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.ClearDiagnosticInformation">
+            <summary>ClearDiagnosticInformation (0x14)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.ReadDTCInformation">
+            <summary>ReadDTCInformation (0x19)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.InputOutputControlByIdentifier">
+            <summary>InputOutputControlByIdentifier (0x2F)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.RoutineControl">
+            <summary>RoutineControl (0x31)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.RequestDownload">
+            <summary>RequestDownload (0x34)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.RequestUpload">
+            <summary>RequestUpload (0x35)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.TransferData">
+            <summary>TransferData (0x36)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.RequestTransferExit">
+            <summary>RequestTransferExit (0x37)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.RequestFileTransfer">
+            <summary>RequestFileTransfer (0x38)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsServiceIds.NegativeResponse">
+            <summary>NegativeResponse (0x7F)</summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Constants.UdsServiceIds.GetPositiveResponseSid(System.Byte)">
+            <summary>
+            Gets the positive response SID for a request SID.
+            </summary>
+            <param name="requestSid">The request SID.</param>
+            <returns>The positive response SID (request + 0x40).</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Constants.UdsServiceIds.IsPositiveResponse(System.Byte,System.Byte)">
+            <summary>
+            Checks if a response is a positive response for the given request.
+            </summary>
+            <param name="requestSid">The request SID.</param>
+            <param name="responseSid">The response SID.</param>
+            <returns>True if positive response.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Constants.UdsSessionTypes">
+            <summary>
+            UDS Session Types per ISO 14229-1.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsSessionTypes.DefaultSession">
+            <summary>Default session (0x01)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsSessionTypes.ProgrammingSession">
+            <summary>Programming session (0x02)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsSessionTypes.ExtendedDiagnosticSession">
+            <summary>Extended diagnostic session (0x03)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.UdsSessionTypes.SafetySystemSession">
+            <summary>Safety system diagnostic session (0x04)</summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Constants.CommonDataIdentifiers">
+            <summary>
+            Common Data Identifiers (DIDs) per ISO 14229-1.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CommonDataIdentifiers.VIN">
+            <summary>VIN (0xF190)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CommonDataIdentifiers.ManufacturingDate">
+            <summary>ECU Manufacturing Date (0xF18B)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CommonDataIdentifiers.EcuSerialNumber">
+            <summary>ECU Serial Number (0xF18C)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CommonDataIdentifiers.SoftwareNumber">
+            <summary>Vehicle Manufacturer ECU Software Number (0xF188)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CommonDataIdentifiers.SoftwareVersion">
+            <summary>Vehicle Manufacturer ECU Software Version (0xF189)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CommonDataIdentifiers.HardwareNumber">
+            <summary>System Supplier ECU Hardware Number (0xF192)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CommonDataIdentifiers.HardwareVersion">
+            <summary>System Supplier ECU Hardware Version (0xF193)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CommonDataIdentifiers.EcuManufacturer">
+            <summary>ECU Manufacturer (0xF18A)</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Constants.CommonDataIdentifiers.OdxFileId">
+            <summary>ODX File Identification (0xF19E)</summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Entities.Customer">
+            <summary>
+            Represents a customer in the diagnostic system.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.Id">
+            <summary>
+            Gets or sets the unique identifier.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.FirstName">
+            <summary>
+            Gets or sets the first name.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.LastName">
+            <summary>
+            Gets or sets the last name.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.Email">
+            <summary>
+            Gets or sets the email address.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.Phone">
+            <summary>
+            Gets or sets the phone number.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.Address">
+            <summary>
+            Gets or sets the street address.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.City">
+            <summary>
+            Gets or sets the city.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.State">
+            <summary>
+            Gets or sets the state/province.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.PostalCode">
+            <summary>
+            Gets or sets the postal/zip code.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.Country">
+            <summary>
+            Gets or sets the country.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.CompanyName">
+            <summary>
+            Gets or sets the company name (for commercial customers).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.Notes">
+            <summary>
+            Gets or sets additional notes.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.Vehicles">
+            <summary>
+            Gets or sets the collection of vehicles owned by this customer.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.CreatedAt">
+            <summary>
+            Gets or sets when the record was created.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.UpdatedAt">
+            <summary>
+            Gets or sets when the record was last updated.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.FullName">
+            <summary>
+            Gets the full name of the customer.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.DisplayName">
+            <summary>
+            Gets the display name (company name if available, otherwise full name).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Customer.FormattedAddress">
+            <summary>
+            Gets the formatted address.
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Entities.DiagnosticSession">
+            <summary>
+            Represents a diagnostic session on a vehicle.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.Id">
+            <summary>
+            Gets or sets the unique identifier.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.VehicleId">
+            <summary>
+            Gets or sets the vehicle identifier.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.Vehicle">
+            <summary>
+            Gets or sets the associated vehicle.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.StartTime">
+            <summary>
+            Gets or sets the session start time.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.EndTime">
+            <summary>
+            Gets or sets the session end time.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.ProtocolUsed">
+            <summary>
+            Gets or sets the protocol used during this session.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.VciDevice">
+            <summary>
+            Gets or sets the VCI device name used.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.TechnicianName">
+            <summary>
+            Gets or sets the technician name.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.Notes">
+            <summary>
+            Gets or sets session notes.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.Status">
+            <summary>
+            Gets or sets the session status.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.MileageAtSession">
+            <summary>
+            Gets or sets the mileage at the time of this session.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.DtcRecords">
+            <summary>
+            Gets or sets the collection of DTCs recorded during this session.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.LiveDataSnapshots">
+            <summary>
+            Gets or sets the collection of live data snapshots.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.Duration">
+            <summary>
+            Gets the duration of the session.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.IsInProgress">
+            <summary>
+            Gets a value indicating whether the session is still in progress.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DiagnosticSession.DtcCount">
+            <summary>
+            Gets the count of DTCs found in this session.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Entities.DiagnosticSession.End(System.String,AutoDiagPro.Core.Entities.SessionStatus)">
+            <summary>
+            Ends the session.
+            </summary>
+            <param name="notes">Optional notes.</param>
+            <param name="status">The final status.</param>
+        </member>
+        <member name="T:AutoDiagPro.Core.Entities.SessionStatus">
+            <summary>
+            Status of a diagnostic session.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Entities.SessionStatus.InProgress">
+            <summary>Session is in progress.</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Entities.SessionStatus.Completed">
+            <summary>Session completed successfully.</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Entities.SessionStatus.Cancelled">
+            <summary>Session was cancelled.</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Entities.SessionStatus.Error">
+            <summary>Session ended with an error.</summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Entities.DtcRecord">
+            <summary>
+            Represents a Diagnostic Trouble Code record.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.Id">
+            <summary>
+            Gets or sets the unique identifier.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.DiagnosticSessionId">
+            <summary>
+            Gets or sets the diagnostic session identifier.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.DiagnosticSession">
+            <summary>
+            Gets or sets the associated diagnostic session.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.DtcCode">
+            <summary>
+            Gets or sets the DTC code (e.g., "P0300").
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.Description">
+            <summary>
+            Gets or sets the description of the DTC.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.EcuAddress">
+            <summary>
+            Gets or sets the ECU address that reported this DTC.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.EcuName">
+            <summary>
+            Gets or sets the ECU name.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.Status">
+            <summary>
+            Gets or sets the DTC status.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.StatusByte">
+            <summary>
+            Gets or sets the raw status byte.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.FreezeFrameIndex">
+            <summary>
+            Gets or sets the freeze frame data index.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.RecordedAt">
+            <summary>
+            Gets or sets when this DTC was recorded.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.WasCleared">
+            <summary>
+            Gets or sets whether this DTC was cleared.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.ClearedAt">
+            <summary>
+            Gets or sets when the DTC was cleared.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.RawBytes">
+            <summary>
+            Gets or sets the raw DTC bytes.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.Type">
+            <summary>
+            Gets the DTC type from the first character (P, C, B, U).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.DtcRecord.IsGenericObd2">
+            <summary>
+            Gets a value indicating if this is a generic OBD-II code (P0xxx).
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Entities.DtcRecord.FromBytes(System.Byte,System.Byte)">
+            <summary>
+            Creates a DTC code string from raw bytes.
+            </summary>
+            <param name="byte1">First byte.</param>
+            <param name="byte2">Second byte.</param>
+            <returns>DTC code string.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Entities.DtcRecord.ToBytes(System.String)">
+            <summary>
+            Parses a DTC code to raw bytes.
+            </summary>
+            <param name="dtcCode">The DTC code.</param>
+            <returns>Two-byte array, or [0,0] if parsing fails.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Entities.DtcStatus">
+            <summary>
+            DTC status.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Entities.DtcStatus.Unknown">
+            <summary>Unknown status.</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Entities.DtcStatus.Pending">
+            <summary>Pending DTC.</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Entities.DtcStatus.Confirmed">
+            <summary>Confirmed DTC.</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Entities.DtcStatus.Permanent">
+            <summary>Permanent DTC.</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Entities.DtcStatus.Historical">
+            <summary>Historical DTC.</summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Entities.DtcType">
+            <summary>
+            DTC type based on first character.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Entities.DtcType.Unknown">
+            <summary>Unknown type.</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Entities.DtcType.Powertrain">
+            <summary>Powertrain (P codes).</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Entities.DtcType.Chassis">
+            <summary>Chassis (C codes).</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Entities.DtcType.Body">
+            <summary>Body (B codes).</summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Entities.DtcType.Network">
+            <summary>Network/Communication (U codes).</summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Entities.EcuInfo">
+            <summary>
+            Represents information about an Electronic Control Unit.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.Id">
+            <summary>
+            Gets or sets the unique identifier.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.VehicleId">
+            <summary>
+            Gets or sets the vehicle identifier.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.Vehicle">
+            <summary>
+            Gets or sets the associated vehicle.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.Name">
+            <summary>
+            Gets or sets the ECU name/description.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.Address">
+            <summary>
+            Gets or sets the ECU address (CAN ID or K-Line address).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.ResponseAddress">
+            <summary>
+            Gets or sets the response address.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.PartNumber">
+            <summary>
+            Gets or sets the ECU part number.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.HardwareVersion">
+            <summary>
+            Gets or sets the hardware version.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.SoftwareVersion">
+            <summary>
+            Gets or sets the software version.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.Manufacturer">
+            <summary>
+            Gets or sets the manufacturer.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.ManufacturingDate">
+            <summary>
+            Gets or sets the manufacturing date.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.SerialNumber">
+            <summary>
+            Gets or sets the serial number.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.Protocol">
+            <summary>
+            Gets or sets the protocol type used to communicate with this ECU.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.SupportedSecurityLevels">
+            <summary>
+            Gets or sets the supported security levels.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.SupportedServices">
+            <summary>
+            Gets or sets supported UDS services.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.Notes">
+            <summary>
+            Gets or sets additional notes.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.FirstSeenAt">
+            <summary>
+            Gets or sets when this ECU was first seen.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.LastSeenAt">
+            <summary>
+            Gets or sets when this ECU was last seen.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.AddressHex">
+            <summary>
+            Gets the formatted address as a hex string.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.EcuInfo.DisplayName">
+            <summary>
+            Gets the display name for this ECU.
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Entities.LiveDataSnapshot">
+            <summary>
+            Represents a live data snapshot.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.LiveDataSnapshot.Id">
+            <summary>
+            Gets or sets the unique identifier.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.LiveDataSnapshot.DiagnosticSessionId">
+            <summary>
+            Gets or sets the diagnostic session identifier.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.LiveDataSnapshot.DiagnosticSession">
+            <summary>
+            Gets or sets the associated diagnostic session.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.LiveDataSnapshot.Timestamp">
+            <summary>
+            Gets or sets the timestamp of this snapshot.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.LiveDataSnapshot.Pid">
+            <summary>
+            Gets or sets the PID that was read.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.LiveDataSnapshot.ParameterName">
+            <summary>
+            Gets or sets the parameter name.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.LiveDataSnapshot.RawValue">
+            <summary>
+            Gets or sets the raw value bytes.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.LiveDataSnapshot.DecodedValue">
+            <summary>
+            Gets or sets the decoded value as a string.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.LiveDataSnapshot.Unit">
+            <summary>
+            Gets or sets the unit of measurement.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.LiveDataSnapshot.NumericValue">
+            <summary>
+            Gets or sets the numeric value (if applicable).
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Entities.Vehicle">
+            <summary>
+            Represents a vehicle in the diagnostic system.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.Id">
+            <summary>
+            Gets or sets the unique identifier.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.Vin">
+            <summary>
+            Gets or sets the Vehicle Identification Number (VIN).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.Make">
+            <summary>
+            Gets or sets the vehicle manufacturer.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.Model">
+            <summary>
+            Gets or sets the vehicle model.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.Year">
+            <summary>
+            Gets or sets the model year.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.LicensePlate">
+            <summary>
+            Gets or sets the license plate number.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.Mileage">
+            <summary>
+            Gets or sets the current mileage/odometer reading.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.EngineCode">
+            <summary>
+            Gets or sets the engine code.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.TransmissionType">
+            <summary>
+            Gets or sets the transmission type (Automatic, Manual, CVT, etc.).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.FuelType">
+            <summary>
+            Gets or sets the fuel type (Gasoline, Diesel, Electric, Hybrid, etc.).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.Notes">
+            <summary>
+            Gets or sets additional notes about the vehicle.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.Color">
+            <summary>
+            Gets or sets the color.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.EngineDisplacement">
+            <summary>
+            Gets or sets the engine displacement in liters.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.CustomerId">
+            <summary>
+            Gets or sets the owner customer identifier.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.Customer">
+            <summary>
+            Gets or sets the owner customer.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.DiagnosticSessions">
+            <summary>
+            Gets or sets the collection of diagnostic sessions.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.EcuInfos">
+            <summary>
+            Gets or sets the collection of ECU information.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.CreatedAt">
+            <summary>
+            Gets or sets when the record was created.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.UpdatedAt">
+            <summary>
+            Gets or sets when the record was last updated.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Entities.Vehicle.DisplayName">
+            <summary>
+            Gets the display name for the vehicle.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Entities.Vehicle.IsVinValid">
+            <summary>
+            Validates the VIN format according to ISO 3779.
+            </summary>
+            <returns>True if VIN is valid.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Entities.Vehicle.GetWmi">
+            <summary>
+            Decodes the World Manufacturer Identifier (WMI) from the VIN.
+            </summary>
+            <returns>The 3-character WMI.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Entities.Vehicle.GetYearFromVin">
+            <summary>
+            Gets the model year from the VIN (10th character).
+            </summary>
+            <returns>The model year, or null if cannot be determined.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Enums.BaudRate">
+            <summary>
+            Common baud rates for automotive communication protocols.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.BaudRate.Auto">
+            <summary>
+            Auto-detect baud rate.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.BaudRate.Baud9600">
+            <summary>
+            9600 baud - ISO 9141-2, KWP2000 slow init.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.BaudRate.Baud10400">
+            <summary>
+            10400 baud - ISO 9141-2, KWP2000.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.BaudRate.Baud41600">
+            <summary>
+            41600 baud - J1850 VPW.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.BaudRate.CAN125K">
+            <summary>
+            125000 baud - Low speed CAN.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.BaudRate.CAN250K">
+            <summary>
+            250000 baud - Medium speed CAN (trucks, heavy vehicles).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.BaudRate.CAN500K">
+            <summary>
+            500000 baud - High speed CAN (most common for diagnostics).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.BaudRate.CAN1M">
+            <summary>
+            1000000 baud - CAN FD arbitration phase.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.BaudRate.CANFD2M">
+            <summary>
+            2000000 baud - CAN FD data phase.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.BaudRate.CANFD5M">
+            <summary>
+            5000000 baud - CAN FD data phase high speed.
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Enums.DiagnosticState">
+            <summary>
+            State machine states for diagnostic connection.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DiagnosticState.Disconnected">
+            <summary>
+            Not connected to any vehicle.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DiagnosticState.Connecting">
+            <summary>
+            Attempting to connect to vehicle.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DiagnosticState.Connected">
+            <summary>
+            Connected and ready for diagnostics.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DiagnosticState.Diagnosing">
+            <summary>
+            Performing diagnostic operations.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DiagnosticState.Programming">
+            <summary>
+            Performing ECU programming/flashing.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DiagnosticState.Disconnecting">
+            <summary>
+            Disconnecting from vehicle.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DiagnosticState.Error">
+            <summary>
+            Error state - connection lost or failed.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DiagnosticState.Busy">
+            <summary>
+            Device is busy with another operation.
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Enums.SessionType">
+            <summary>
+            Session types for UDS diagnostic sessions.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SessionType.Default">
+            <summary>
+            Default session (0x01).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SessionType.Programming">
+            <summary>
+            Programming session (0x02).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SessionType.ExtendedDiagnostic">
+            <summary>
+            Extended diagnostic session (0x03).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SessionType.SafetySystem">
+            <summary>
+            Safety system diagnostic session (0x04).
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Enums.ProtocolType">
+            <summary>
+            Enumeration of supported diagnostic protocols.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.ProtocolType.Unknown">
+            <summary>
+            Unknown or unspecified protocol.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.ProtocolType.J1850VPW">
+            <summary>
+            J1850 Variable Pulse Width (GM, Chrysler pre-2008).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.ProtocolType.J1850PWM">
+            <summary>
+            J1850 Pulse Width Modulation (Ford pre-2008).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.ProtocolType.ISO9141">
+            <summary>
+            ISO 9141-2 (European, Asian vehicles).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.ProtocolType.KWP2000">
+            <summary>
+            ISO 14230 KWP2000 (Keyword Protocol 2000).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.ProtocolType.CAN">
+            <summary>
+            Raw CAN bus communication.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.ProtocolType.ISO15765">
+            <summary>
+            ISO 15765 CAN with ISO-TP transport (UDS/OBD-II over CAN).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.ProtocolType.OBD2">
+            <summary>
+            OBD-II generic protocol (auto-detect).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.ProtocolType.UDS">
+            <summary>
+            UDS (Unified Diagnostic Services) ISO 14229.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.ProtocolType.DoIP">
+            <summary>
+            DoIP (Diagnostic over IP) - Ethernet based.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.ProtocolType.CAN_FD">
+            <summary>
+            CAN FD (CAN with Flexible Data Rate).
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Enums.SecurityLevel">
+            <summary>
+            UDS Security Access levels (ISO 14229-1).
+            Odd numbers are seed requests, even numbers are key sends.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SecurityLevel.None">
+            <summary>
+            No security access required.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SecurityLevel.Level1_RequestSeed">
+            <summary>
+            Security level 1 - Request seed.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SecurityLevel.Level1_SendKey">
+            <summary>
+            Security level 1 - Send key.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SecurityLevel.Level3_RequestSeed">
+            <summary>
+            Security level 3 - Request seed (extended).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SecurityLevel.Level3_SendKey">
+            <summary>
+            Security level 3 - Send key (extended).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SecurityLevel.Level5_RequestSeed">
+            <summary>
+            Security level 5 - Request seed.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SecurityLevel.Level5_SendKey">
+            <summary>
+            Security level 5 - Send key.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SecurityLevel.Level17_RequestSeed">
+            <summary>
+            Security level 17 (0x11) - Request seed (programming).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SecurityLevel.Level17_SendKey">
+            <summary>
+            Security level 17 (0x12) - Send key (programming).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SecurityLevel.Level19_RequestSeed">
+            <summary>
+            Security level 19 (0x13) - Request seed (extended programming).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.SecurityLevel.Level19_SendKey">
+            <summary>
+            Security level 19 (0x14) - Send key (extended programming).
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Enums.DtcStatusMask">
+            <summary>
+            DTC status flags per ISO 14229-1.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DtcStatusMask.TestFailed">
+            <summary>
+            Test failed (DTC currently active).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DtcStatusMask.TestFailedThisOperationCycle">
+            <summary>
+            Test failed this operation cycle.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DtcStatusMask.PendingDtc">
+            <summary>
+            Pending DTC (malfunction detected but not confirmed).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DtcStatusMask.ConfirmedDtc">
+            <summary>
+            Confirmed DTC (malfunction confirmed).
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DtcStatusMask.TestNotCompletedSinceLastClear">
+            <summary>
+            Test not completed since last clear.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DtcStatusMask.TestFailedSinceLastClear">
+            <summary>
+            Test failed since last clear.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DtcStatusMask.TestNotCompletedThisOperationCycle">
+            <summary>
+            Test not completed this operation cycle.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DtcStatusMask.WarningIndicatorRequested">
+            <summary>
+            Warning indicator requested.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.Core.Enums.DtcStatusMask.All">
+            <summary>
+            All status bits set - used for reading all DTCs.
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Events.ConnectionStateChangedEventArgs">
+            <summary>
+            Event arguments for connection state changes.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.ConnectionStateChangedEventArgs.Timestamp">
+            <summary>
+            Gets the timestamp of the state change.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.ConnectionStateChangedEventArgs.PreviousState">
+            <summary>
+            Gets the previous state.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.ConnectionStateChangedEventArgs.NewState">
+            <summary>
+            Gets the new state.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.ConnectionStateChangedEventArgs.IsConnected">
+            <summary>
+            Gets a value indicating whether currently connected.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.ConnectionStateChangedEventArgs.Protocol">
+            <summary>
+            Gets the protocol in use (if connected).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.ConnectionStateChangedEventArgs.DeviceName">
+            <summary>
+            Gets the device name (if connected).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.ConnectionStateChangedEventArgs.ErrorMessage">
+            <summary>
+            Gets the error message (if error state).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.ConnectionStateChangedEventArgs.Exception">
+            <summary>
+            Gets the exception that caused an error state.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Events.ConnectionStateChangedEventArgs.#ctor(AutoDiagPro.Core.Enums.DiagnosticState,AutoDiagPro.Core.Enums.DiagnosticState,System.Nullable{AutoDiagPro.Core.Enums.ProtocolType},System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Events.ConnectionStateChangedEventArgs"/> class.
+            </summary>
+            <param name="previousState">The previous state.</param>
+            <param name="newState">The new state.</param>
+            <param name="protocol">The protocol (if connected).</param>
+            <param name="deviceName">The device name (if connected).</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Events.ConnectionStateChangedEventArgs.Error(AutoDiagPro.Core.Enums.DiagnosticState,System.String,System.Exception)">
+            <summary>
+            Creates a ConnectionStateChangedEventArgs for an error state.
+            </summary>
+            <param name="previousState">The previous state.</param>
+            <param name="errorMessage">The error message.</param>
+            <param name="exception">The exception that caused the error.</param>
+            <returns>A new ConnectionStateChangedEventArgs.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Events.DiagnosticEventArgs">
+            <summary>
+            Event arguments for diagnostic events.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DiagnosticEventArgs.Timestamp">
+            <summary>
+            Gets the timestamp of the event.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DiagnosticEventArgs.ServiceId">
+            <summary>
+            Gets the service ID related to this event.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DiagnosticEventArgs.Data">
+            <summary>
+            Gets the raw data associated with this event.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DiagnosticEventArgs.Request">
+            <summary>
+            Gets the request data.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DiagnosticEventArgs.Response">
+            <summary>
+            Gets the response data.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DiagnosticEventArgs.Message">
+            <summary>
+            Gets the message or description.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DiagnosticEventArgs.IsSuccess">
+            <summary>
+            Gets whether this was a successful operation.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Events.DiagnosticEventArgs.#ctor(System.Boolean,System.String,System.Nullable{System.Byte},System.Byte[])">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Events.DiagnosticEventArgs"/> class.
+            </summary>
+            <param name="isSuccess">Whether the operation succeeded.</param>
+            <param name="message">Optional message.</param>
+            <param name="serviceId">Optional service ID.</param>
+            <param name="data">Optional data.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Events.DiagnosticEventArgs.#ctor(System.Byte[],System.Byte[],System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Events.DiagnosticEventArgs"/> class for request/response scenarios.
+            </summary>
+            <param name="request">The request bytes.</param>
+            <param name="response">The response bytes.</param>
+            <param name="isSuccess">Whether the operation succeeded.</param>
+            <param name="message">Optional message.</param>
+        </member>
+        <member name="T:AutoDiagPro.Core.Events.LiveDataEventArgs">
+            <summary>
+            Event arguments for live data updates.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.LiveDataEventArgs.Pid">
+            <summary>
+            Gets the PID that was read.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.LiveDataEventArgs.Value">
+            <summary>
+            Gets the decoded value.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.LiveDataEventArgs.Unit">
+            <summary>
+            Gets the unit of measurement.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.LiveDataEventArgs.ParameterName">
+            <summary>
+            Gets the parameter name.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Events.LiveDataEventArgs.#ctor(System.UInt16,System.Object,System.String,System.String,System.Byte[])">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Events.LiveDataEventArgs"/> class.
+            </summary>
+            <param name="pid">The PID.</param>
+            <param name="value">The decoded value.</param>
+            <param name="unit">The unit.</param>
+            <param name="parameterName">The parameter name.</param>
+            <param name="rawData">The raw data bytes.</param>
+        </member>
+        <member name="T:AutoDiagPro.Core.Events.DTCReceivedEventArgs">
+            <summary>
+            Event arguments for when a DTC is received during diagnosis.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DTCReceivedEventArgs.Timestamp">
+            <summary>
+            Gets the timestamp when the DTC was received.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DTCReceivedEventArgs.DtcCode">
+            <summary>
+            Gets the DTC code (e.g., "P0300").
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DTCReceivedEventArgs.Description">
+            <summary>
+            Gets the description of the DTC.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DTCReceivedEventArgs.EcuAddress">
+            <summary>
+            Gets the ECU address that reported this DTC.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DTCReceivedEventArgs.EcuName">
+            <summary>
+            Gets the ECU name that reported this DTC.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DTCReceivedEventArgs.StatusByte">
+            <summary>
+            Gets the status byte of the DTC.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DTCReceivedEventArgs.Status">
+            <summary>
+            Gets the DTC status flags.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DTCReceivedEventArgs.IsActive">
+            <summary>
+            Gets a value indicating whether the DTC is currently active.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DTCReceivedEventArgs.IsPending">
+            <summary>
+            Gets a value indicating whether the DTC is pending.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DTCReceivedEventArgs.IsConfirmed">
+            <summary>
+            Gets a value indicating whether the DTC is confirmed.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DTCReceivedEventArgs.RawBytes">
+            <summary>
+            Gets the raw DTC bytes.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Events.DTCReceivedEventArgs.Dtc">
+            <summary>
+            Gets the DTC record entity (if created).
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Events.DTCReceivedEventArgs.#ctor(System.String,System.Byte,System.Byte[],System.String,System.Nullable{System.UInt32},System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Events.DTCReceivedEventArgs"/> class.
+            </summary>
+            <param name="dtcCode">The DTC code.</param>
+            <param name="statusByte">The status byte.</param>
+            <param name="rawBytes">The raw bytes.</param>
+            <param name="description">Optional description.</param>
+            <param name="ecuAddress">Optional ECU address.</param>
+            <param name="ecuName">Optional ECU name.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Events.DTCReceivedEventArgs.#ctor(AutoDiagPro.Core.Entities.DtcRecord)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Events.DTCReceivedEventArgs"/> class from a DTC record.
+            </summary>
+            <param name="dtcRecord">The DTC record entity.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Events.DTCReceivedEventArgs.GetSeverity">
+            <summary>
+            Gets a severity level for the DTC based on its status and type.
+            </summary>
+            <returns>Severity level (1=Low, 2=Medium, 3=High).</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Exceptions.CommunicationException">
+            <summary>
+            Exception thrown when a communication error occurs with the VCI or vehicle.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Exceptions.CommunicationException.ErrorCode">
+            <summary>
+            Gets the error code if available.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Exceptions.CommunicationException.Context">
+            <summary>
+            Gets additional context about the error.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.CommunicationException.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.CommunicationException"/> class.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.CommunicationException.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.CommunicationException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.CommunicationException.#ctor(System.String,System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.CommunicationException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+            <param name="innerException">The inner exception.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.CommunicationException.#ctor(System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.CommunicationException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+            <param name="context">Additional context (operation name).</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.CommunicationException.#ctor(System.String,System.Int32,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.CommunicationException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+            <param name="errorCode">The error code.</param>
+            <param name="context">Additional context.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.CommunicationException.#ctor(System.String,System.String,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.CommunicationException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+            <param name="context">Additional context (operation name).</param>
+            <param name="timeoutMs">Timeout value if applicable.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.CommunicationException.#ctor(System.String,System.String,System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.CommunicationException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+            <param name="context">Additional context (operation name).</param>
+            <param name="innerException">The inner exception.</param>
+        </member>
+        <member name="T:AutoDiagPro.Core.Exceptions.ProtocolException">
+            <summary>
+            Exception thrown when a diagnostic protocol error occurs.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Exceptions.ProtocolException.ServiceId">
+            <summary>
+            Gets the service ID that caused the error.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Exceptions.ProtocolException.NegativeResponseCode">
+            <summary>
+            Gets the Negative Response Code (NRC).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Exceptions.ProtocolException.NrcDescription">
+            <summary>
+            Gets the description of the NRC.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.ProtocolException.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.ProtocolException"/> class.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.ProtocolException.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.ProtocolException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.ProtocolException.#ctor(System.String,System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.ProtocolException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+            <param name="innerException">The inner exception.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.ProtocolException.#ctor(System.String,System.Byte,System.Byte,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.ProtocolException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+            <param name="serviceId">The service ID.</param>
+            <param name="nrc">The negative response code.</param>
+            <param name="nrcDescription">Description of the NRC.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.ProtocolException.FromNegativeResponse(System.Byte[])">
+            <summary>
+            Creates a ProtocolException from a negative response.
+            </summary>
+            <param name="negativeResponse">The negative response bytes (7F SID NRC).</param>
+            <returns>A new ProtocolException.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Exceptions.SecurityAccessException">
+            <summary>
+            Exception thrown when security access fails.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Exceptions.SecurityAccessException.SecurityLevel">
+            <summary>
+            Gets the security level that was being attempted.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Exceptions.SecurityAccessException.NegativeResponseCode">
+            <summary>
+            Gets the Negative Response Code if available.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Exceptions.SecurityAccessException.RemainingAttempts">
+            <summary>
+            Gets the number of remaining attempts before lockout.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Exceptions.SecurityAccessException.RequiredDelaySeconds">
+            <summary>
+            Gets the required delay before next attempt (in seconds).
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.SecurityAccessException.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.SecurityAccessException"/> class.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.SecurityAccessException.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.SecurityAccessException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.SecurityAccessException.#ctor(System.String,System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.SecurityAccessException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+            <param name="innerException">The inner exception.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.SecurityAccessException.#ctor(System.String,System.Byte,System.Nullable{System.Byte})">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.SecurityAccessException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+            <param name="securityLevel">The security level attempted.</param>
+            <param name="nrc">The negative response code.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.SecurityAccessException.#ctor(System.String,System.Byte,System.Int32,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.SecurityAccessException"/> class for lockout scenarios.
+            </summary>
+            <param name="message">The error message.</param>
+            <param name="securityLevel">The security level attempted.</param>
+            <param name="remainingAttempts">Remaining attempts before lockout.</param>
+            <param name="requiredDelaySeconds">Required delay before retry.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.SecurityAccessException.#ctor(System.String,System.Byte,System.Byte,System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.SecurityAccessException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+            <param name="securityLevel">The security level attempted.</param>
+            <param name="nrc">The negative response code.</param>
+            <param name="innerException">The inner exception.</param>
+        </member>
+        <member name="T:AutoDiagPro.Core.Exceptions.VciException">
+            <summary>
+            Exception thrown when a VCI device error occurs.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Exceptions.VciException.J2534ErrorCode">
+            <summary>
+            Gets the J2534 error code if applicable.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Exceptions.VciException.DeviceId">
+            <summary>
+            Gets the device identifier.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Exceptions.VciException.FailedFunction">
+            <summary>
+            Gets the API function that failed.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.VciException.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.VciException"/> class.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.VciException.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.VciException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.VciException.#ctor(System.String,System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.VciException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+            <param name="innerException">The inner exception.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.VciException.#ctor(System.String,System.Int32,System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Core.Exceptions.VciException"/> class.
+            </summary>
+            <param name="message">The error message.</param>
+            <param name="j2534ErrorCode">The J2534 error code.</param>
+            <param name="failedFunction">The API function that failed.</param>
+            <param name="deviceId">The device identifier.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Exceptions.VciException.FromJ2534Error(System.Int32,System.String)">
+            <summary>
+            Creates a VciException from a J2534 error code.
+            </summary>
+            <param name="errorCode">The J2534 error code.</param>
+            <param name="functionName">The function that returned the error.</param>
+            <returns>A new VciException.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Interfaces.IChannel">
+            <summary>
+            Interface for a communication channel on a VCI device.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IChannel.ChannelId">
+            <summary>
+            Gets the channel identifier.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IChannel.Protocol">
+            <summary>
+            Gets the protocol type for this channel.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IChannel.IsConnected">
+            <summary>
+            Gets a value indicating whether the channel is connected.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IChannel.ConnectAsync(System.Threading.CancellationToken)">
+            <summary>
+            Connects the channel.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>True if connected successfully.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IChannel.DisconnectAsync">
+            <summary>
+            Disconnects the channel.
+            </summary>
+            <returns>True if disconnected successfully.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IChannel.SendAndReceiveAsync(System.Byte[],System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Sends a message and waits for a response.
+            </summary>
+            <param name="message">The message to send.</param>
+            <param name="timeoutMs">Response timeout in milliseconds.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The response message bytes.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IChannel.SendAsync(System.Byte[],System.Threading.CancellationToken)">
+            <summary>
+            Sends a message without waiting for a response.
+            </summary>
+            <param name="message">The message to send.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IChannel.ReceiveAsync(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Receives a message without sending a request (for unsolicited messages).
+            </summary>
+            <param name="timeoutMs">Receive timeout in milliseconds.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The received message bytes, or empty if timeout.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IChannel.StartFilterAsync(System.UInt32,System.Byte[],System.Byte[],System.Byte[])">
+            <summary>
+            Starts a message filter.
+            </summary>
+            <param name="filterType">Type of filter.</param>
+            <param name="mask">Mask bytes.</param>
+            <param name="pattern">Pattern bytes.</param>
+            <param name="flowControl">Flow control bytes (for ISO-TP).</param>
+            <returns>Filter identifier.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IChannel.StopFilterAsync(System.UInt32)">
+            <summary>
+            Stops a message filter.
+            </summary>
+            <param name="filterId">The filter identifier to stop.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IChannel.ClearFiltersAsync">
+            <summary>
+            Clears all message filters.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IChannel.SetConfigurationAsync(System.UInt32,System.UInt32)">
+            <summary>
+            Sets a channel configuration parameter.
+            </summary>
+            <param name="parameter">Parameter identifier.</param>
+            <param name="value">Parameter value.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IChannel.GetConfigurationAsync(System.UInt32)">
+            <summary>
+            Gets a channel configuration parameter.
+            </summary>
+            <param name="parameter">Parameter identifier.</param>
+            <returns>Parameter value.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol">
+            <summary>
+            Interface for diagnostic protocol abstraction (UDS, KWP2000, OBD-II).
+            Provides a common interface for sending diagnostic requests and receiving responses.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.ProtocolType">
+            <summary>
+            Gets the protocol type.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.SourceAddress">
+            <summary>
+            Gets or sets the source address (Tester address).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.TargetAddress">
+            <summary>
+            Gets or sets the target address (ECU address).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.ResponseTimeoutMs">
+            <summary>
+            Gets or sets the response timeout in milliseconds.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.IsSessionActive">
+            <summary>
+            Gets a value indicating whether a diagnostic session is active.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.CurrentSession">
+            <summary>
+            Gets the current diagnostic session type.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.InitializeAsync(AutoDiagPro.Core.Interfaces.ITransportLayer,System.Threading.CancellationToken)">
+            <summary>
+            Initializes the protocol with the specified transport layer.
+            </summary>
+            <param name="transport">The transport layer to use.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.SendRequestAsync(System.Byte[],System.Threading.CancellationToken)">
+            <summary>
+            Sends a diagnostic request and waits for the response.
+            </summary>
+            <param name="request">The request bytes (service ID + data).</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The response bytes.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.SendRequestWithRetryAsync(System.Byte[],System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Sends a diagnostic request with automatic retry on specific NRC codes.
+            </summary>
+            <param name="request">The request bytes.</param>
+            <param name="maxRetries">Maximum number of retries.</param>
+            <param name="retryDelayMs">Delay between retries in milliseconds.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The response bytes.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.StartSessionAsync(System.Byte,System.Threading.CancellationToken)">
+            <summary>
+            Starts a diagnostic session (Service 0x10).
+            </summary>
+            <param name="sessionType">The session type to start.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>True if the session was started successfully.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.EndSessionAsync(System.Threading.CancellationToken)">
+            <summary>
+            Ends the current diagnostic session and returns to default session.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.SendTesterPresentAsync(System.Boolean,System.Threading.CancellationToken)">
+            <summary>
+            Sends a TesterPresent message to keep the session alive.
+            </summary>
+            <param name="suppressResponse">Whether to suppress the positive response.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.StartHeartbeat(System.Int32)">
+            <summary>
+            Starts the automatic TesterPresent heartbeat.
+            </summary>
+            <param name="intervalMs">Interval between TesterPresent messages in milliseconds.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.StopHeartbeat">
+            <summary>
+            Stops the automatic TesterPresent heartbeat.
+            </summary>
+        </member>
+        <member name="E:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.ResponseReceived">
+            <summary>
+            Event raised when a diagnostic response is received.
+            </summary>
+        </member>
+        <member name="E:AutoDiagPro.Core.Interfaces.IDiagnosticProtocol.NegativeResponseReceived">
+            <summary>
+            Event raised when a negative response is received.
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Interfaces.IDiagnosticService">
+            <summary>
+            Interface for the main diagnostic service.
+            Orchestrates diagnostic operations across the application.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IDiagnosticService.CurrentState">
+            <summary>
+            Gets the current connection state.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IDiagnosticService.CurrentVehicle">
+            <summary>
+            Gets the currently connected vehicle information.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IDiagnosticService.ActiveDevice">
+            <summary>
+            Gets the active VCI device.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IDiagnosticService.IsConnected">
+            <summary>
+            Gets a value indicating whether connected to a vehicle.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticService.ConnectAsync(AutoDiagPro.Core.Interfaces.IVciDevice,AutoDiagPro.Core.Enums.ProtocolType,System.Threading.CancellationToken)">
+            <summary>
+            Connects to a vehicle using the specified VCI device.
+            </summary>
+            <param name="device">The VCI device to use.</param>
+            <param name="protocol">The protocol to use.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>True if connection was successful.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticService.DisconnectAsync">
+            <summary>
+            Disconnects from the current vehicle.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticService.ReadAllDtcsAsync(System.Threading.CancellationToken)">
+            <summary>
+            Reads all DTCs from the connected vehicle.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Collection of DTCs.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticService.ClearDtcsAsync(System.Threading.CancellationToken)">
+            <summary>
+            Clears all DTCs from the connected vehicle.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>True if DTCs were cleared successfully.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticService.ReadVehicleIdentificationAsync(System.Threading.CancellationToken)">
+            <summary>
+            Reads vehicle identification information.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Vehicle information.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticService.ReadLiveDataAsync(System.Collections.Generic.IEnumerable{System.UInt16},System.Threading.CancellationToken)">
+            <summary>
+            Reads live data for the specified PIDs.
+            </summary>
+            <param name="pids">Collection of PIDs to read.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Dictionary of PID values.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticService.StartSessionAsync(AutoDiagPro.Core.Entities.Vehicle,System.String)">
+            <summary>
+            Starts a new diagnostic session.
+            </summary>
+            <param name="vehicle">The vehicle being diagnosed.</param>
+            <param name="technicianName">Optional technician name.</param>
+            <returns>The created diagnostic session.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticService.EndSessionAsync(AutoDiagPro.Core.Entities.DiagnosticSession,System.String)">
+            <summary>
+            Ends the current diagnostic session.
+            </summary>
+            <param name="session">The session to end.</param>
+            <param name="notes">Optional session notes.</param>
+        </member>
+        <member name="E:AutoDiagPro.Core.Interfaces.IDiagnosticService.ConnectionStateChanged">
+            <summary>
+            Event raised when connection state changes.
+            </summary>
+        </member>
+        <member name="E:AutoDiagPro.Core.Interfaces.IDiagnosticService.DtcReceived">
+            <summary>
+            Event raised when a DTC is received.
+            </summary>
+        </member>
+        <member name="E:AutoDiagPro.Core.Interfaces.IDiagnosticService.LiveDataUpdated">
+            <summary>
+            Event raised when live data is updated.
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Interfaces.IRepository`2">
+            <summary>
+            Generic repository interface for data access operations.
+            </summary>
+            <typeparam name="TEntity">The entity type.</typeparam>
+            <typeparam name="TKey">The primary key type.</typeparam>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IRepository`2.GetByIdAsync(`1,System.Threading.CancellationToken)">
+            <summary>
+            Gets an entity by its primary key.
+            </summary>
+            <param name="id">The primary key.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The entity if found, null otherwise.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IRepository`2.GetAllAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets all entities.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Collection of all entities.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IRepository`2.AddAsync(`0,System.Threading.CancellationToken)">
+            <summary>
+            Adds a new entity.
+            </summary>
+            <param name="entity">The entity to add.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The added entity.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IRepository`2.UpdateAsync(`0,System.Threading.CancellationToken)">
+            <summary>
+            Updates an existing entity.
+            </summary>
+            <param name="entity">The entity to update.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IRepository`2.DeleteAsync(`0,System.Threading.CancellationToken)">
+            <summary>
+            Deletes an entity.
+            </summary>
+            <param name="entity">The entity to delete.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IRepository`2.DeleteByIdAsync(`1,System.Threading.CancellationToken)">
+            <summary>
+            Deletes an entity by its primary key.
+            </summary>
+            <param name="id">The primary key of the entity to delete.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IRepository`2.ExistsAsync(`1,System.Threading.CancellationToken)">
+            <summary>
+            Checks if an entity with the specified key exists.
+            </summary>
+            <param name="id">The primary key.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>True if the entity exists.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IRepository`2.CountAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets the count of all entities.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The count of entities.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Interfaces.IVehicleRepository">
+            <summary>
+            Vehicle-specific repository interface.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IVehicleRepository.GetByVinAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets a vehicle by its VIN.
+            </summary>
+            <param name="vin">The Vehicle Identification Number.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The vehicle if found.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IVehicleRepository.GetByCustomerAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets vehicles by customer.
+            </summary>
+            <param name="customerId">The customer identifier.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Collection of vehicles owned by the customer.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IVehicleRepository.SearchAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Searches vehicles by make, model, or VIN.
+            </summary>
+            <param name="searchTerm">The search term.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Matching vehicles.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Interfaces.ICustomerRepository">
+            <summary>
+            Customer-specific repository interface.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ICustomerRepository.SearchAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Searches customers by name, email, or phone.
+            </summary>
+            <param name="searchTerm">The search term.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Matching customers.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ICustomerRepository.GetByEmailAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets a customer by email.
+            </summary>
+            <param name="email">The email address.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The customer if found.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Interfaces.IDiagnosticSessionRepository">
+            <summary>
+            Diagnostic session repository interface.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticSessionRepository.GetByVehicleAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Gets diagnostic sessions for a vehicle.
+            </summary>
+            <param name="vehicleId">The vehicle identifier.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Collection of diagnostic sessions.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IDiagnosticSessionRepository.GetRecentAsync(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Gets recent diagnostic sessions.
+            </summary>
+            <param name="count">Number of sessions to retrieve.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Recent diagnostic sessions.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Interfaces.ISecurityProvider">
+            <summary>
+            Interface for security access providers.
+            Handles seed/key calculation for UDS Security Access (0x27).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.ISecurityProvider.OemIdentifier">
+            <summary>
+            Gets the OEM identifier this provider supports.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.ISecurityProvider.SupportedLevels">
+            <summary>
+            Gets the supported security access levels.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ISecurityProvider.CalculateKey(System.Byte[],System.Byte,System.Byte[])">
+            <summary>
+            Calculates the key from the given seed.
+            </summary>
+            <param name="seed">The seed received from the ECU.</param>
+            <param name="securityLevel">The security access level.</param>
+            <param name="additionalParams">Optional additional parameters (e.g., ECU-specific data).</param>
+            <returns>The calculated key.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ISecurityProvider.ValidateSeed(System.Byte[])">
+            <summary>
+            Validates if the seed format is correct.
+            </summary>
+            <param name="seed">The seed to validate.</param>
+            <returns>True if the seed format is valid.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ISecurityProvider.SupportsLevel(System.Byte)">
+            <summary>
+            Checks if this provider supports the specified security level.
+            </summary>
+            <param name="securityLevel">The security level to check.</param>
+            <returns>True if the level is supported.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Interfaces.ISecurityProviderFactory">
+            <summary>
+            Interface for security provider factory.
+            Creates appropriate security providers based on OEM identification.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ISecurityProviderFactory.GetProvider(System.String)">
+            <summary>
+            Gets a security provider for the specified OEM.
+            </summary>
+            <param name="oemIdentifier">The OEM identifier.</param>
+            <returns>The security provider, or null if not found.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ISecurityProviderFactory.RegisterProvider(AutoDiagPro.Core.Interfaces.ISecurityProvider)">
+            <summary>
+            Registers a security provider.
+            </summary>
+            <param name="provider">The provider to register.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ISecurityProviderFactory.GetRegisteredOems">
+            <summary>
+            Gets all registered OEM identifiers.
+            </summary>
+            <returns>Collection of OEM identifiers.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Core.Interfaces.ITransportLayer">
+            <summary>
+            Interface for transport layer abstraction (ISO-TP, K-Line, etc.).
+            Handles message segmentation and reassembly for large payloads.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.ITransportLayer.MaxPayloadSize">
+            <summary>
+            Gets the maximum transmission unit (MTU) for this transport.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.ITransportLayer.IsConnected">
+            <summary>
+            Gets a value indicating whether the transport is connected.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.ITransportLayer.SourceAddress">
+            <summary>
+            Gets or sets the source address.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.ITransportLayer.TargetAddress">
+            <summary>
+            Gets or sets the target address.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ITransportLayer.InitializeAsync(AutoDiagPro.Core.Interfaces.IChannel,System.Threading.CancellationToken)">
+            <summary>
+            Initializes the transport with the specified channel.
+            </summary>
+            <param name="channel">The VCI channel to use.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ITransportLayer.SendAndReceiveAsync(System.Byte[],System.Threading.CancellationToken)">
+            <summary>
+            Sends data and waits for a response.
+            </summary>
+            <param name="data">The data to send.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The response data.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ITransportLayer.SendAsync(System.Byte[],System.Threading.CancellationToken)">
+            <summary>
+            Sends data without waiting for a response.
+            </summary>
+            <param name="data">The data to send.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ITransportLayer.ReceiveAsync(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Receives data with timeout.
+            </summary>
+            <param name="timeoutMs">Timeout in milliseconds.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The received data.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ITransportLayer.SetBlockSize(System.Byte)">
+            <summary>
+            Sets the block size for flow control (ISO-TP BS parameter).
+            </summary>
+            <param name="blockSize">Block size (0 = no limit).</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ITransportLayer.SetSeparationTime(System.Byte)">
+            <summary>
+            Sets the separation time for flow control (ISO-TP STmin parameter).
+            </summary>
+            <param name="stMin">Separation time in milliseconds or microseconds.</param>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.ITransportLayer.ClearReceiveBufferAsync">
+            <summary>
+            Clears the receive buffer.
+            </summary>
+        </member>
+        <member name="E:AutoDiagPro.Core.Interfaces.ITransportLayer.DataReceived">
+            <summary>
+            Event raised when data is received.
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.Core.Interfaces.IVciDevice">
+            <summary>
+            Interface for Vehicle Communication Interface (VCI) device abstraction.
+            Provides a common interface for different VCI hardware implementations (J2534, D-PDU, RP1210).
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IVciDevice.DeviceId">
+            <summary>
+            Gets the unique identifier for this device.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IVciDevice.DeviceName">
+            <summary>
+            Gets the display name of the device.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IVciDevice.Manufacturer">
+            <summary>
+            Gets the manufacturer of the device.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IVciDevice.IsOpen">
+            <summary>
+            Gets a value indicating whether the device is currently open.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IVciDevice.IsConnected">
+            <summary>
+            Gets a value indicating whether the device is connected to a vehicle.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IVciDevice.FirmwareVersion">
+            <summary>
+            Gets the firmware version of the device.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Core.Interfaces.IVciDevice.ApiVersion">
+            <summary>
+            Gets the DLL/API version.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IVciDevice.OpenAsync(System.Threading.CancellationToken)">
+            <summary>
+            Opens the VCI device for communication.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>True if the device was opened successfully.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IVciDevice.CloseAsync">
+            <summary>
+            Closes the VCI device.
+            </summary>
+            <returns>True if the device was closed successfully.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IVciDevice.ReadBatteryVoltageAsync(System.Threading.CancellationToken)">
+            <summary>
+            Reads the battery voltage from the OBD-II connector.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Battery voltage in volts.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IVciDevice.GetSupportedProtocols">
+            <summary>
+            Gets the supported protocols by this device.
+            </summary>
+            <returns>Collection of supported protocol types.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Core.Interfaces.IVciDevice.CreateChannelAsync(AutoDiagPro.Core.Enums.ProtocolType,System.UInt32,System.UInt32,System.Threading.CancellationToken)">
+            <summary>
+            Creates a communication channel with the specified protocol.
+            </summary>
+            <param name="protocol">The protocol to use.</param>
+            <param name="baudRate">The baud rate for the channel.</param>
+            <param name="flags">Protocol-specific flags.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The created channel interface.</returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "E:AutoDiagPro.Core.Interfaces.IVciDevice.ConnectionStateChanged" -->
+    </members>
+</doc>

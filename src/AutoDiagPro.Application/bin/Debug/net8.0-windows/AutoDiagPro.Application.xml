@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AutoDiagPro.Application</name>
+    </assembly>
+    <members>
+        <member name="T:AutoDiagPro.Application.Extensions.ServiceCollectionExtensions">
+            <summary>
+            Extension methods for registering AutoDiag Pro services.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Application.Extensions.ServiceCollectionExtensions.AddAutoDiagProServices(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Adds all AutoDiag Pro application services to the service collection.
+            </summary>
+            <param name="services">The service collection.</param>
+            <returns>The service collection for chaining.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Application.Extensions.ServiceCollectionExtensions.AddAutoDiagProInfrastructure(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Adds infrastructure layer services (repositories, database).
+            </summary>
+            <param name="services">The service collection.</param>
+            <returns>The service collection for chaining.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Application.Extensions.ServiceCollectionExtensions.AddAutoDiagProCommunication(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Adds communication layer services (security, protocols).
+            </summary>
+            <param name="services">The service collection.</param>
+            <returns>The service collection for chaining.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Application.Extensions.ServiceCollectionExtensions.AddAutoDiagProApplication(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            Adds application layer services.
+            </summary>
+            <param name="services">The service collection.</param>
+            <returns>The service collection for chaining.</returns>
+        </member>
+        <member name="T:AutoDiagPro.Application.Services.DiagnosticService">
+            <summary>
+            Main diagnostic service that orchestrates all diagnostic operations.
+            Implements IDiagnosticService to provide high-level diagnostic functionality.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Application.Services.DiagnosticService.CurrentState">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Application.Services.DiagnosticService.CurrentVehicle">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Application.Services.DiagnosticService.ActiveDevice">
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.Application.Services.DiagnosticService.IsConnected">
+            <inheritdoc/>
+        </member>
+        <member name="E:AutoDiagPro.Application.Services.DiagnosticService.ConnectionStateChanged">
+            <inheritdoc/>
+        </member>
+        <member name="E:AutoDiagPro.Application.Services.DiagnosticService.DtcReceived">
+            <inheritdoc/>
+        </member>
+        <member name="E:AutoDiagPro.Application.Services.DiagnosticService.LiveDataUpdated">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.DiagnosticService.#ctor(Microsoft.Extensions.Logging.ILoggerFactory,AutoDiagPro.Core.Interfaces.IVehicleRepository,AutoDiagPro.Core.Interfaces.IDiagnosticSessionRepository,Microsoft.Extensions.Logging.ILogger{AutoDiagPro.Application.Services.DiagnosticService})">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Application.Services.DiagnosticService"/> class.
+            </summary>
+            <param name="loggerFactory">Logger factory.</param>
+            <param name="vehicleRepository">Vehicle repository.</param>
+            <param name="sessionRepository">Session repository.</param>
+            <param name="logger">Optional logger.</param>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.DiagnosticService.ConnectAsync(AutoDiagPro.Core.Interfaces.IVciDevice,AutoDiagPro.Core.Enums.ProtocolType,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.DiagnosticService.DisconnectAsync">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.DiagnosticService.ReadAllDtcsAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.DiagnosticService.ClearDtcsAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.DiagnosticService.ReadVehicleIdentificationAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.DiagnosticService.ReadLiveDataAsync(System.Collections.Generic.IEnumerable{System.UInt16},System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.DiagnosticService.StartSessionAsync(AutoDiagPro.Core.Entities.Vehicle,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.DiagnosticService.EndSessionAsync(AutoDiagPro.Core.Entities.DiagnosticSession,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.DiagnosticService.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="T:AutoDiagPro.Application.Services.VciDeviceManager">
+            <summary>
+            Manages VCI device discovery and lifecycle.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Application.Services.VciDeviceManager.Devices">
+            <summary>
+            Gets the discovered VCI devices.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.Application.Services.VciDeviceManager.HasScanned">
+            <summary>
+            Gets a value indicating whether devices have been scanned.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.VciDeviceManager.#ctor(Microsoft.Extensions.Logging.ILoggerFactory,Microsoft.Extensions.Logging.ILogger{AutoDiagPro.Application.Services.VciDeviceManager})">
+            <summary>
+            Initializes a new instance of the <see cref="T:AutoDiagPro.Application.Services.VciDeviceManager"/> class.
+            </summary>
+            <param name="loggerFactory">Logger factory for creating device loggers.</param>
+            <param name="logger">Optional logger.</param>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.VciDeviceManager.ScanForDevicesAsync(System.Threading.CancellationToken)">
+            <summary>
+            Scans for available J2534 VCI devices on the system.
+            </summary>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>Collection of discovered devices.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.VciDeviceManager.GetDeviceById(System.String)">
+            <summary>
+            Gets a device by its ID.
+            </summary>
+            <param name="deviceId">The device ID.</param>
+            <returns>The device, or null if not found.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.VciDeviceManager.GetDeviceByName(System.String)">
+            <summary>
+            Gets a device by its name.
+            </summary>
+            <param name="deviceName">The device name.</param>
+            <returns>The device, or null if not found.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.VciDeviceManager.OpenDeviceAsync(AutoDiagPro.Core.Interfaces.IVciDevice,System.Threading.CancellationToken)">
+            <summary>
+            Opens a device for use.
+            </summary>
+            <param name="device">The device to open.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>True if opened successfully.</returns>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.VciDeviceManager.CloseDeviceAsync(AutoDiagPro.Core.Interfaces.IVciDevice)">
+            <summary>
+            Closes a device.
+            </summary>
+            <param name="device">The device to close.</param>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.VciDeviceManager.CloseAllDevicesAsync">
+            <summary>
+            Closes all open devices.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.Application.Services.VciDeviceManager.Dispose">
+            <inheritdoc/>
+        </member>
+    </members>
+</doc>

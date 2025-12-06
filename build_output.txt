@@ -1,0 +1,19 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+  AutoDiagPro.Communication.Tests -> C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Communication.Tests\bin\Debug\net8.0\AutoDiagPro.Communication.Tests.dll
+  AutoDiagPro.Core.Tests -> C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Core.Tests\bin\Debug\net8.0\AutoDiagPro.Core.Tests.dll
+  AutoDiagPro.Integration.Tests -> C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Integration.Tests\bin\Debug\net8.0\AutoDiagPro.Integration.Tests.dll
+  AutoDiagPro.Application.Tests -> C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Application.Tests\bin\Debug\net8.0\AutoDiagPro.Application.Tests.dll
+  AutoDiagPro.Core -> C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\bin\Debug\net8.0\AutoDiagPro.Core.dll
+  AutoDiagPro.Infrastructure -> C:\Users\PC\Desktop\auto\src\AutoDiagPro.Infrastructure\bin\Debug\net8.0\AutoDiagPro.Infrastructure.dll
+  AutoDiagPro.Communication -> C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\bin\Debug\net8.0-windows\AutoDiagPro.Communication.dll
+  AutoDiagPro.Application -> C:\Users\PC\Desktop\auto\src\AutoDiagPro.Application\bin\Debug\net8.0-windows\AutoDiagPro.Application.dll
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.UI\App.xaml.cs(10,28): error CS0118: 'Application' is a namespace but is used like a type [C:\Users\PC\Desktop\auto\src\AutoDiagPro.UI\AutoDiagPro.UI_zazaicez_wpftmp.csproj]
+
+Build FAILED.
+
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.UI\App.xaml.cs(10,28): error CS0118: 'Application' is a namespace but is used like a type [C:\Users\PC\Desktop\auto\src\AutoDiagPro.UI\AutoDiagPro.UI_zazaicez_wpftmp.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:01.35

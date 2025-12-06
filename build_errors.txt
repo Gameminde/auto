@@ -1,0 +1,21 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+  AutoDiagPro.Application.Tests -> C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Application.Tests\bin\Debug\net8.0\AutoDiagPro.Application.Tests.dll
+  AutoDiagPro.Core.Tests -> C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Core.Tests\bin\Debug\net8.0\AutoDiagPro.Core.Tests.dll
+  AutoDiagPro.Communication.Tests -> C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Communication.Tests\bin\Debug\net8.0\AutoDiagPro.Communication.Tests.dll
+  AutoDiagPro.Integration.Tests -> C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Integration.Tests\bin\Debug\net8.0\AutoDiagPro.Integration.Tests.dll
+  AutoDiagPro.Core -> C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\bin\Debug\net8.0\AutoDiagPro.Core.dll
+  AutoDiagPro.Infrastructure -> C:\Users\PC\Desktop\auto\src\AutoDiagPro.Infrastructure\bin\Debug\net8.0\AutoDiagPro.Infrastructure.dll
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\Protocols\Obd2Client.cs(110,83): error CS1503: Argument 2: cannot convert from 'string' to 'System.Exception' [C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\AutoDiagPro.Communication.csproj]
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\Protocols\UdsClient.cs(170,83): error CS1503: Argument 2: cannot convert from 'string' to 'System.Exception' [C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\AutoDiagPro.Communication.csproj]
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\Transport\IsoTpTransport.cs(36,40): warning CS0067: The event 'IsoTpTransport.DataReceived' is never used [C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\AutoDiagPro.Communication.csproj]
+
+Build FAILED.
+
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\Transport\IsoTpTransport.cs(36,40): warning CS0067: The event 'IsoTpTransport.DataReceived' is never used [C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\AutoDiagPro.Communication.csproj]
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\Protocols\Obd2Client.cs(110,83): error CS1503: Argument 2: cannot convert from 'string' to 'System.Exception' [C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\AutoDiagPro.Communication.csproj]
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\Protocols\UdsClient.cs(170,83): error CS1503: Argument 2: cannot convert from 'string' to 'System.Exception' [C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\AutoDiagPro.Communication.csproj]
+    1 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:01.87
