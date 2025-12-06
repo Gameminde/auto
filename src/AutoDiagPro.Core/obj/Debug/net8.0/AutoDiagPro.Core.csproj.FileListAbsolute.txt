@@ -11,3 +11,4 @@ C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\obj\Debug\net8.0\refint\AutoDiagPr
 C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\obj\Debug\net8.0\AutoDiagPro.Core.xml
 C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\obj\Debug\net8.0\AutoDiagPro.Core.pdb
 C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\obj\Debug\net8.0\ref\AutoDiagPro.Core.dll
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\obj\Debug\net8.0\AutoDiagPro.Core.sourcelink.json

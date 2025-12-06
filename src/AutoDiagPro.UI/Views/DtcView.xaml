@@ -1,0 +1,117 @@
+<UserControl x:Class="AutoDiagPro.UI.Views.DtcView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <StackPanel>
+                <TextBlock Text="⚠️ Diagnostic Trouble Codes" 
+                           Style="{StaticResource HeaderText}"/>
+                <TextBlock Text="Read and clear fault codes from the vehicle" 
+                           Style="{StaticResource SubHeaderText}"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+            
+            <!-- DTC Count Badge -->
+            <Border HorizontalAlignment="Right" 
+                    VerticalAlignment="Top"
+                    Background="{StaticResource WarningBrush}"
+                    CornerRadius="15"
+                    Padding="15,8">
+                <TextBlock>
+                    <Run Text="{Binding DtcCount, Mode=OneWay}"/>
+                    <Run Text=" DTCs Found"/>
+                </TextBlock>
+            </Border>
+        </Grid>
+
+        <!-- DTC Grid -->
+        <Border Grid.Row="1" 
+                Background="{StaticResource SurfaceBrush}" 
+                CornerRadius="10"
+                Padding="15">
+            <DataGrid ItemsSource="{Binding Dtcs}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      Background="Transparent"
+                      BorderThickness="0"
+                      GridLinesVisibility="None"
+                      HeadersVisibility="Column"
+                      RowBackground="#353545"
+                      AlternatingRowBackground="#3D3D4D"
+                      Foreground="{StaticResource TextBrush}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Code" 
+                                        Binding="{Binding DtcCode}" 
+                                        Width="100">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Foreground" Value="{StaticResource ErrorBrush}"/>
+                                <Setter Property="Padding" Value="10"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    
+                    <DataGridTextColumn Header="Description" 
+                                        Binding="{Binding Description}" 
+                                        Width="*">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                                <Setter Property="Padding" Value="10"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    
+                    <DataGridTextColumn Header="ECU" 
+                                        Binding="{Binding EcuName}" 
+                                        Width="120">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                                <Setter Property="Padding" Value="10"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    
+                    <DataGridTextColumn Header="Status" 
+                                        Binding="{Binding Status}" 
+                                        Width="100">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource WarningBrush}"/>
+                                <Setter Property="Padding" Value="10"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Right"
+                    Margin="0,20,0,0">
+            <Button Content="📖 Read DTCs" 
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding ReadDtcsCommand}"/>
+            <Button Content="🗑️ Clear All DTCs" 
+                    Style="{StaticResource PrimaryButton}"
+                    Background="{StaticResource WarningBrush}"
+                    Foreground="Black"
+                    Command="{Binding ClearDtcsCommand}"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

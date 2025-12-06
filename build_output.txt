@@ -1,19 +1,24 @@
 ﻿  Determining projects to restore...
   All projects are up-to-date for restore.
-  AutoDiagPro.Communication.Tests -> C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Communication.Tests\bin\Debug\net8.0\AutoDiagPro.Communication.Tests.dll
-  AutoDiagPro.Core.Tests -> C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Core.Tests\bin\Debug\net8.0\AutoDiagPro.Core.Tests.dll
   AutoDiagPro.Integration.Tests -> C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Integration.Tests\bin\Debug\net8.0\AutoDiagPro.Integration.Tests.dll
   AutoDiagPro.Application.Tests -> C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Application.Tests\bin\Debug\net8.0\AutoDiagPro.Application.Tests.dll
+  AutoDiagPro.Communication.Tests -> C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Communication.Tests\bin\Debug\net8.0\AutoDiagPro.Communication.Tests.dll
+  AutoDiagPro.Core.Tests -> C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Core.Tests\bin\Debug\net8.0\AutoDiagPro.Core.Tests.dll
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\Interfaces\IVciDevice.cs(88,1): warning CS1570: XML comment has badly formed XML -- 'Expected an end tag for element 'summary'.' [C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\AutoDiagPro.Core.csproj]
   AutoDiagPro.Core -> C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\bin\Debug\net8.0\AutoDiagPro.Core.dll
   AutoDiagPro.Infrastructure -> C:\Users\PC\Desktop\auto\src\AutoDiagPro.Infrastructure\bin\Debug\net8.0\AutoDiagPro.Infrastructure.dll
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\Transport\IsoTpTransport.cs(36,40): warning CS0067: The event 'IsoTpTransport.DataReceived' is never used [C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\AutoDiagPro.Communication.csproj]
   AutoDiagPro.Communication -> C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\bin\Debug\net8.0-windows\AutoDiagPro.Communication.dll
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Application\Services\DiagnosticService.cs(323,31): warning CS8601: Possible null reference assignment. [C:\Users\PC\Desktop\auto\src\AutoDiagPro.Application\AutoDiagPro.Application.csproj]
   AutoDiagPro.Application -> C:\Users\PC\Desktop\auto\src\AutoDiagPro.Application\bin\Debug\net8.0-windows\AutoDiagPro.Application.dll
-C:\Users\PC\Desktop\auto\src\AutoDiagPro.UI\App.xaml.cs(10,28): error CS0118: 'Application' is a namespace but is used like a type [C:\Users\PC\Desktop\auto\src\AutoDiagPro.UI\AutoDiagPro.UI_zazaicez_wpftmp.csproj]
+  AutoDiagPro.UI -> C:\Users\PC\Desktop\auto\src\AutoDiagPro.UI\bin\Debug\net8.0-windows\AutoDiagPro.UI.dll
 
-Build FAILED.
+Build succeeded.
 
-C:\Users\PC\Desktop\auto\src\AutoDiagPro.UI\App.xaml.cs(10,28): error CS0118: 'Application' is a namespace but is used like a type [C:\Users\PC\Desktop\auto\src\AutoDiagPro.UI\AutoDiagPro.UI_zazaicez_wpftmp.csproj]
-    0 Warning(s)
-    1 Error(s)
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\Interfaces\IVciDevice.cs(88,1): warning CS1570: XML comment has badly formed XML -- 'Expected an end tag for element 'summary'.' [C:\Users\PC\Desktop\auto\src\AutoDiagPro.Core\AutoDiagPro.Core.csproj]
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\Transport\IsoTpTransport.cs(36,40): warning CS0067: The event 'IsoTpTransport.DataReceived' is never used [C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\AutoDiagPro.Communication.csproj]
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Application\Services\DiagnosticService.cs(323,31): warning CS8601: Possible null reference assignment. [C:\Users\PC\Desktop\auto\src\AutoDiagPro.Application\AutoDiagPro.Application.csproj]
+    3 Warning(s)
+    0 Error(s)
 
-Time Elapsed 00:00:01.35
+Time Elapsed 00:00:02.17

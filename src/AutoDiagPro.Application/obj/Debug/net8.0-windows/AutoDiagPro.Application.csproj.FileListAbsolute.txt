@@ -22,3 +22,4 @@ C:\Users\PC\Desktop\auto\src\AutoDiagPro.Application\obj\Debug\net8.0-windows\re
 C:\Users\PC\Desktop\auto\src\AutoDiagPro.Application\obj\Debug\net8.0-windows\AutoDiagPro.Application.xml
 C:\Users\PC\Desktop\auto\src\AutoDiagPro.Application\obj\Debug\net8.0-windows\AutoDiagPro.Application.pdb
 C:\Users\PC\Desktop\auto\src\AutoDiagPro.Application\obj\Debug\net8.0-windows\ref\AutoDiagPro.Application.dll
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Application\obj\Debug\net8.0-windows\AutoDiagPro.Application.sourcelink.json

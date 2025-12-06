@@ -18,3 +18,4 @@ C:\Users\PC\Desktop\auto\src\AutoDiagPro.Infrastructure\obj\Debug\net8.0\AutoDia
 C:\Users\PC\Desktop\auto\src\AutoDiagPro.Infrastructure\obj\Debug\net8.0\AutoDiagPro.Infrastructure.pdb
 C:\Users\PC\Desktop\auto\src\AutoDiagPro.Infrastructure\obj\Debug\net8.0\AutoDiagPro.Infrastructure.genruntimeconfig.cache
 C:\Users\PC\Desktop\auto\src\AutoDiagPro.Infrastructure\obj\Debug\net8.0\ref\AutoDiagPro.Infrastructure.dll
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Infrastructure\obj\Debug\net8.0\AutoDiagPro.Infrastructure.sourcelink.json

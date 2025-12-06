@@ -99,3 +99,4 @@ C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Integration.Tests\obj\Debug\net8.0\Au
 C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Integration.Tests\obj\Debug\net8.0\AutoDiagPro.Integration.Tests.pdb
 C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Integration.Tests\obj\Debug\net8.0\AutoDiagPro.Integration.Tests.genruntimeconfig.cache
 C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Integration.Tests\obj\Debug\net8.0\ref\AutoDiagPro.Integration.Tests.dll
+C:\Users\PC\Desktop\auto\tests\AutoDiagPro.Integration.Tests\obj\Debug\net8.0\AutoDiagPro.Integration.Tests.sourcelink.json

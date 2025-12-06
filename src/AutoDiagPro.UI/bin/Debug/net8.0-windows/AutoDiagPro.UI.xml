@@ -12,6 +12,11 @@
             App
             </summary>
         </member>
+        <member name="P:AutoDiagPro.UI.App.Services">
+            <summary>
+            Gets the current service provider.
+            </summary>
+        </member>
         <member name="M:AutoDiagPro.UI.App.InitializeComponent">
             <summary>
             InitializeComponent
@@ -20,6 +25,11 @@
         <member name="M:AutoDiagPro.UI.App.Main">
             <summary>
             Application Entry Point.
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.UI.Converters.BoolToVisibilityConverter">
+            <summary>
+            Converts bool to Visibility.
             </summary>
         </member>
         <member name="T:AutoDiagPro.UI.MainWindow">
@@ -31,6 +41,366 @@
             </summary>
         </member>
         <member name="M:AutoDiagPro.UI.MainWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.UI.ViewModels.ConnectionViewModel">
+            <summary>
+            ViewModel for device connection management.
+            </summary>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.ConnectionViewModel.Devices">
+            <summary>
+            Gets the collection of discovered devices.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.ConnectionViewModel.SelectedDevice">
+            <summary>
+            Gets or sets the selected device.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.ConnectionViewModel.SelectedProtocol">
+            <summary>
+            Gets or sets the selected protocol.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.ConnectionViewModel.IsConnected">
+            <summary>
+            Gets or sets whether connected.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.ConnectionViewModel.AvailableProtocols">
+            <summary>
+            Gets available protocols.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.ConnectionViewModel.#ctor(AutoDiagPro.Core.Interfaces.IDiagnosticService,AutoDiagPro.Application.Services.VciDeviceManager)">
+            <summary>
+            Initializes a new instance of the ConnectionViewModel.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.ConnectionViewModel.ScanDevicesAsync">
+            <summary>
+            Scan for devices.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.ConnectionViewModel.ConnectAsync">
+            <summary>
+            Connect to the selected device.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.ConnectionViewModel.DisconnectAsync">
+            <summary>
+            Disconnect from the current device.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.UI.ViewModels.ConnectionViewModel.scanDevicesCommand">
+            <summary>The backing field for <see cref="P:AutoDiagPro.UI.ViewModels.ConnectionViewModel.ScanDevicesCommand"/>.</summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.ConnectionViewModel.ScanDevicesCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:AutoDiagPro.UI.ViewModels.ConnectionViewModel.ScanDevicesAsync"/>.</summary>
+        </member>
+        <member name="F:AutoDiagPro.UI.ViewModels.ConnectionViewModel.connectCommand">
+            <summary>The backing field for <see cref="P:AutoDiagPro.UI.ViewModels.ConnectionViewModel.ConnectCommand"/>.</summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.ConnectionViewModel.ConnectCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:AutoDiagPro.UI.ViewModels.ConnectionViewModel.ConnectAsync"/>.</summary>
+        </member>
+        <member name="F:AutoDiagPro.UI.ViewModels.ConnectionViewModel.disconnectCommand">
+            <summary>The backing field for <see cref="P:AutoDiagPro.UI.ViewModels.ConnectionViewModel.DisconnectCommand"/>.</summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.ConnectionViewModel.DisconnectCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:AutoDiagPro.UI.ViewModels.ConnectionViewModel.DisconnectAsync"/>.</summary>
+        </member>
+        <member name="T:AutoDiagPro.UI.ViewModels.DtcViewModel">
+            <summary>
+            ViewModel for DTC reading and management.
+            </summary>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.DtcViewModel.Dtcs">
+            <summary>
+            Gets the collection of DTCs.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.DtcViewModel.IsConnected">
+            <summary>
+            Gets or sets whether connected.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.DtcViewModel.DtcCount">
+            <summary>
+            Gets the total DTC count.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.DtcViewModel.#ctor(AutoDiagPro.Core.Interfaces.IDiagnosticService)">
+            <summary>
+            Initializes a new instance of the DtcViewModel.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.DtcViewModel.ReadDtcsAsync">
+            <summary>
+            Read DTCs from the vehicle.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.DtcViewModel.ClearDtcsAsync">
+            <summary>
+            Clear DTCs from the vehicle.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.UI.ViewModels.DtcViewModel.readDtcsCommand">
+            <summary>The backing field for <see cref="P:AutoDiagPro.UI.ViewModels.DtcViewModel.ReadDtcsCommand"/>.</summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.DtcViewModel.ReadDtcsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:AutoDiagPro.UI.ViewModels.DtcViewModel.ReadDtcsAsync"/>.</summary>
+        </member>
+        <member name="F:AutoDiagPro.UI.ViewModels.DtcViewModel.clearDtcsCommand">
+            <summary>The backing field for <see cref="P:AutoDiagPro.UI.ViewModels.DtcViewModel.ClearDtcsCommand"/>.</summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.DtcViewModel.ClearDtcsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:AutoDiagPro.UI.ViewModels.DtcViewModel.ClearDtcsAsync"/>.</summary>
+        </member>
+        <member name="T:AutoDiagPro.UI.ViewModels.LiveDataViewModel">
+            <summary>
+            ViewModel for live data monitoring.
+            </summary>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.LiveDataViewModel.LiveDataItems">
+            <summary>
+            Gets the collection of live data items.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.LiveDataViewModel.IsConnected">
+            <summary>
+            Gets or sets whether connected.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.LiveDataViewModel.IsMonitoring">
+            <summary>
+            Gets or sets whether monitoring is active.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.LiveDataViewModel.RefreshRateMs">
+            <summary>
+            Gets or sets the refresh rate in milliseconds.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.LiveDataViewModel.#ctor(AutoDiagPro.Core.Interfaces.IDiagnosticService)">
+            <summary>
+            Initializes a new instance of the LiveDataViewModel.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.LiveDataViewModel.StartMonitoring">
+            <summary>
+            Start live data monitoring.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.LiveDataViewModel.StopMonitoring">
+            <summary>
+            Stop live data monitoring.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.UI.ViewModels.LiveDataViewModel.startMonitoringCommand">
+            <summary>The backing field for <see cref="P:AutoDiagPro.UI.ViewModels.LiveDataViewModel.StartMonitoringCommand"/>.</summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.LiveDataViewModel.StartMonitoringCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:AutoDiagPro.UI.ViewModels.LiveDataViewModel.StartMonitoring"/>.</summary>
+        </member>
+        <member name="F:AutoDiagPro.UI.ViewModels.LiveDataViewModel.stopMonitoringCommand">
+            <summary>The backing field for <see cref="P:AutoDiagPro.UI.ViewModels.LiveDataViewModel.StopMonitoringCommand"/>.</summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.LiveDataViewModel.StopMonitoringCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:AutoDiagPro.UI.ViewModels.LiveDataViewModel.StopMonitoring"/>.</summary>
+        </member>
+        <member name="T:AutoDiagPro.UI.ViewModels.LiveDataItem">
+            <summary>
+            Represents a live data item.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.LiveDataItem.Pid">
+            <summary>
+            Gets the PID.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.LiveDataItem.Name">
+            <summary>
+            Gets the name.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.LiveDataItem.Unit">
+            <summary>
+            Gets the unit.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.LiveDataItem.Value">
+            <summary>
+            Gets or sets the current value.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.LiveDataItem.FormattedValue">
+            <summary>
+            Gets the formatted value.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.LiveDataItem.IsEnabled">
+            <summary>
+            Gets or sets whether this item is enabled for monitoring.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.LiveDataItem.#ctor(System.UInt16,System.String,System.String)">
+            <summary>
+            Initializes a new instance of LiveDataItem.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.LiveDataItem.UpdateValue(System.Object)">
+            <summary>
+            Update the value.
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.UI.ViewModels.MainViewModel">
+            <summary>
+            Main ViewModel for the application shell.
+            </summary>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.MainViewModel.CurrentView">
+            <summary>
+            Gets or sets the current view.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.MainViewModel.ConnectionStatus">
+            <summary>
+            Gets or sets the connection status text.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.MainViewModel.DeviceName">
+            <summary>
+            Gets or sets the device name.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.MainViewModel.IsConnected">
+            <summary>
+            Gets or sets whether connected to a vehicle.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.MainViewModel.ConnectionViewModel">
+            <summary>
+            Gets the connection view model.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.MainViewModel.DtcViewModel">
+            <summary>
+            Gets the DTC view model.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.MainViewModel.LiveDataViewModel">
+            <summary>
+            Gets the live data view model.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.MainViewModel.#ctor(AutoDiagPro.Core.Interfaces.IDiagnosticService,AutoDiagPro.Application.Services.VciDeviceManager)">
+            <summary>
+            Initializes a new instance of the MainViewModel.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.MainViewModel.NavigateToConnection">
+            <summary>
+            Navigate to connection view.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.MainViewModel.NavigateToDtc">
+            <summary>
+            Navigate to DTC view.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.MainViewModel.NavigateToLiveData">
+            <summary>
+            Navigate to live data view.
+            </summary>
+        </member>
+        <member name="F:AutoDiagPro.UI.ViewModels.MainViewModel.navigateToConnectionCommand">
+            <summary>The backing field for <see cref="P:AutoDiagPro.UI.ViewModels.MainViewModel.NavigateToConnectionCommand"/>.</summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.MainViewModel.NavigateToConnectionCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:AutoDiagPro.UI.ViewModels.MainViewModel.NavigateToConnection"/>.</summary>
+        </member>
+        <member name="F:AutoDiagPro.UI.ViewModels.MainViewModel.navigateToDtcCommand">
+            <summary>The backing field for <see cref="P:AutoDiagPro.UI.ViewModels.MainViewModel.NavigateToDtcCommand"/>.</summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.MainViewModel.NavigateToDtcCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:AutoDiagPro.UI.ViewModels.MainViewModel.NavigateToDtc"/>.</summary>
+        </member>
+        <member name="F:AutoDiagPro.UI.ViewModels.MainViewModel.navigateToLiveDataCommand">
+            <summary>The backing field for <see cref="P:AutoDiagPro.UI.ViewModels.MainViewModel.NavigateToLiveDataCommand"/>.</summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.MainViewModel.NavigateToLiveDataCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:AutoDiagPro.UI.ViewModels.MainViewModel.NavigateToLiveData"/>.</summary>
+        </member>
+        <member name="T:AutoDiagPro.UI.ViewModels.ViewModelBase">
+            <summary>
+            Base class for all ViewModels.
+            Provides INotifyPropertyChanged via CommunityToolkit.Mvvm.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.ViewModelBase.IsBusy">
+            <summary>
+            Gets or sets whether the ViewModel is busy.
+            </summary>
+        </member>
+        <member name="P:AutoDiagPro.UI.ViewModels.ViewModelBase.StatusMessage">
+            <summary>
+            Gets or sets the status message.
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.ViewModels.ViewModelBase.ExecuteBusyAsync(System.Func{System.Threading.Tasks.Task},System.String)">
+            <summary>
+            Execute an action while showing busy state.
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.UI.Views.ConnectionView">
+            <summary>
+            Interaction logic for ConnectionView.xaml
+            </summary>
+            <summary>
+            ConnectionView
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.Views.ConnectionView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.UI.Views.DtcView">
+            <summary>
+            Interaction logic for DtcView.xaml
+            </summary>
+            <summary>
+            DtcView
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.Views.DtcView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:AutoDiagPro.UI.Views.LiveDataView">
+            <summary>
+            Interaction logic for LiveDataView.xaml
+            </summary>
+            <summary>
+            LiveDataView
+            </summary>
+        </member>
+        <member name="M:AutoDiagPro.UI.Views.LiveDataView.InitializeComponent">
             <summary>
             InitializeComponent
             </summary>

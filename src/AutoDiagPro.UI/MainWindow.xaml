@@ -4,9 +4,135 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:AutoDiagPro.UI"
+        xmlns:views="clr-namespace:AutoDiagPro.UI.Views"
+        xmlns:vm="clr-namespace:AutoDiagPro.UI.ViewModels"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="AutoDiag Pro - Professional Automotive Diagnostics" 
+        Height="700" Width="1100"
+        MinHeight="500" MinWidth="800"
+        Background="{StaticResource BackgroundBrush}"
+        WindowStartupLocation="CenterScreen">
+    
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
 
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Grid.RowSpan="2" 
+                Background="{StaticResource SurfaceBrush}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Logo/Title -->
+                <StackPanel Grid.Row="0" Margin="15,20">
+                    <TextBlock Text="🔧 AutoDiag Pro" 
+                               FontSize="20" 
+                               FontWeight="Bold"
+                               Foreground="{StaticResource TextBrush}"/>
+                    <TextBlock Text="Professional Diagnostics" 
+                               FontSize="11"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <!-- Navigation -->
+                <StackPanel Grid.Row="1" Margin="0,20,0,0">
+                    <TextBlock Text="NAVIGATION" 
+                               FontSize="11" 
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Margin="15,0,0,10"/>
+                    
+                    <Button Content="📡  Connection" 
+                            Style="{StaticResource NavButton}"
+                            Command="{Binding NavigateToConnectionCommand}"/>
+                    
+                    <Button Content="⚠️  Fault Codes (DTC)" 
+                            Style="{StaticResource NavButton}"
+                            Command="{Binding NavigateToDtcCommand}"
+                            IsEnabled="{Binding IsConnected}"/>
+                    
+                    <Button Content="📊  Live Data" 
+                            Style="{StaticResource NavButton}"
+                            Command="{Binding NavigateToLiveDataCommand}"
+                            IsEnabled="{Binding IsConnected}"/>
+                </StackPanel>
+
+                <!-- Connection Status -->
+                <Border Grid.Row="2" 
+                        Background="#252535" 
+                        Padding="15" 
+                        Margin="10"
+                        CornerRadius="8">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="10" Height="10" 
+                                     Margin="0,0,8,0">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{StaticResource ErrorBrush}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                                                <Setter Property="Fill" Value="{StaticResource SuccessBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock Text="{Binding ConnectionStatus}" 
+                                       Foreground="{StaticResource TextBrush}"
+                                       FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding DeviceName}" 
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   FontSize="11"
+                                   Margin="18,5,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Content Area -->
+        <Border Grid.Column="1" Grid.Row="0" Margin="20">
+            <ContentControl Content="{Binding CurrentView}">
+                <ContentControl.Resources>
+                    <DataTemplate DataType="{x:Type vm:ConnectionViewModel}">
+                        <views:ConnectionView/>
+                    </DataTemplate>
+                    <DataTemplate DataType="{x:Type vm:DtcViewModel}">
+                        <views:DtcView/>
+                    </DataTemplate>
+                    <DataTemplate DataType="{x:Type vm:LiveDataViewModel}">
+                        <views:LiveDataView/>
+                    </DataTemplate>
+                </ContentControl.Resources>
+            </ContentControl>
+        </Border>
+
+        <!-- Status Bar -->
+        <Border Grid.Column="1" Grid.Row="1" 
+                Background="{StaticResource SurfaceBrush}"
+                Padding="15,0">
+            <Grid>
+                <TextBlock Text="{Binding CurrentView.StatusMessage}" 
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           VerticalAlignment="Center"/>
+                
+                <ProgressBar IsIndeterminate="{Binding CurrentView.IsBusy}"
+                             HorizontalAlignment="Right"
+                             Width="100"
+                             Height="4"
+                             Visibility="{Binding CurrentView.IsBusy, Converter={StaticResource BoolToVisibility}}"/>
+            </Grid>
+        </Border>
     </Grid>
 </Window>

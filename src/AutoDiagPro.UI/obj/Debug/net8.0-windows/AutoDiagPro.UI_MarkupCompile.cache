@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP
 C:\Users\PC\Desktop\auto\src\AutoDiagPro.UI\App.xaml
-11407045341
+4946662505
 
-4-359072342
+131913718439
 225362124435
-MainWindow.xaml;
+MainWindow.xaml;Views\ConnectionView.xaml;Views\DtcView.xaml;Views\LiveDataView.xaml;
 
 False
 

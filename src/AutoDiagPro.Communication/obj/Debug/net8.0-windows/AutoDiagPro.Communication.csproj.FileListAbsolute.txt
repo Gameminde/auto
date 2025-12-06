@@ -16,3 +16,4 @@ C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\obj\Debug\net8.0-windows\
 C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\obj\Debug\net8.0-windows\AutoDiagPro.Communication.xml
 C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\obj\Debug\net8.0-windows\AutoDiagPro.Communication.pdb
 C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\obj\Debug\net8.0-windows\ref\AutoDiagPro.Communication.dll
+C:\Users\PC\Desktop\auto\src\AutoDiagPro.Communication\obj\Debug\net8.0-windows\AutoDiagPro.Communication.sourcelink.json
